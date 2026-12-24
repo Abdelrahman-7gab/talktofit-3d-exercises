@@ -1,0 +1,180 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		E30000000000000000000001 /* data in Resources */ = {isa = PBXBuildFile; fileRef = E30000000000000000000002 /* data */; };
+		E30000000000000000000003 /* ExercisePlayer in Frameworks */ = {isa = PBXBuildFile; productRef = E30000000000000000000004 /* ExercisePlayer */; };
+		E30000000000000000000002 /* data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = data; path = ../../data; sourceTree = "<group>"; };
+		E30000000000000000000005 /* Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E30000000000000000000006 /* Example */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Example; sourceTree = "<group>"; };
+		E30000000000000000000007 = {
+			isa = PBXGroup;
+			children = (
+				E30000000000000000000006 /* Example */,
+				E30000000000000000000002 /* data */,
+				E30000000000000000000008 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E30000000000000000000008 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E30000000000000000000005 /* Example.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E30000000000000000000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3000000000000000000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E30000000000000000000003 /* ExercisePlayer in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3000000000000000000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E30000000000000000000001 /* data in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3000000000000000000000C /* Example */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E3000000000000000000000D;
+			buildPhases = (
+				E30000000000000000000009 /* Sources */,
+				E3000000000000000000000A /* Frameworks */,
+				E3000000000000000000000B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				E30000000000000000000006 /* Example */,
+			);
+			name = Example;
+			packageProductDependencies = (
+				E30000000000000000000004 /* ExercisePlayer */,
+			);
+			productName = Example;
+			productReference = E30000000000000000000005 /* Example.app */;
+			productType = "com.apple.product-type.application";
+		};
+		E3000000000000000000000E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+			};
+			buildConfigurationList = E3000000000000000000000F;
+			developmentRegion = en;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E30000000000000000000007;
+			packageReferences = (
+				E30000000000000000000010 /* XCLocalSwiftPackageReference "../.." */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E30000000000000000000008 /* Products */;
+			targets = (
+				E3000000000000000000000C /* Example */,
+			);
+		};
+		E30000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "3D Exercises";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.exercises3d;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		E30000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "3D Exercises";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.exercises3d;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTS_MACCATALYST = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E30000000000000000000013 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				ONLY_ACTIVE_ARCH = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E30000000000000000000014 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		E3000000000000000000000D = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E30000000000000000000011 /* Debug */,
+				E30000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E3000000000000000000000F = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E30000000000000000000013 /* Debug */,
+				E30000000000000000000014 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E30000000000000000000010 /* XCLocalSwiftPackageReference "../.." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+		E30000000000000000000004 /* ExercisePlayer */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ExercisePlayer;
+		};
+	};
+	rootObject = E3000000000000000000000E /* Project object */;
+}

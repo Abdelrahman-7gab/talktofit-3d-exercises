@@ -1,0 +1,31 @@
+{
+  "name": "talktofit-3d-exercises",
+  "private": true,
+  "license": "MIT",
+  "description": "680 exercises in 3D, with players for the web, iPhone and Android.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite web",
+    "build": "tsc --noEmit && vite build web",
+    "preview": "vite preview web",
+    "lint": "eslint web tools",
+    "test": "vitest run --root web",
+    "check": "npm run lint && npm test && npm run build"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "eslint": "^10.17.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  }
+}
