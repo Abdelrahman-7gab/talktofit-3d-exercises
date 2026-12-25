@@ -110,15 +110,15 @@ def probe(meshes, step=.035, most=260, near=None):
 
 def rep(times=REP): a, b, c, d = times; return [(0, 0), (a, 0), (b, 1), (c, 1), (d, 0), (1, 0)]
 
+import fast
+
 class Part:
     """Some vertices of the skin, posed quickly."""
     def __init__(self, rig, verts):
         keep = np.isin(rig.owner, verts); index = np.full(len(rig.spans), -1); index[verts] = np.arange(len(verts))
         self.owner, self.bones, self.bind, self.n = index[rig.owner[keep]], rig.bones[keep], rig.bind[keep], len(verts)
     def pose(self, M):
-        out = np.zeros((self.n, 3)); R = M[self.bones]; p = np.einsum('kij,kj->ki', R[:, :, :3], self.bind[:, :3]) + R[:, :, 3] * self.bind[:, 3:]
-        for c in range(3): out[:, c] = np.bincount(self.owner, p[:, c], self.n)
-        return out
+        return fast.skin(M, self.owner, self.bones, self.bind, self.n)
 
 def skin_part(b, names, step=3):
     cache = b.__dict__.setdefault('parts', {}); key = (tuple(names), step)
@@ -235,7 +235,7 @@ class Flow:
             else:
                 half = p['gw'] * b.h; mid = waist + C @ (V(0, *(sh0 + s)[1:]))
                 if mode == 'bar':
-                    y, z = p['bar'] * S; at = {'w': V(0, y, z), 'sh': mid + V(0, y, z), 'c': waist + C @ V(0, y, z), 'press': mid + C @ V(0, y, z), 'back': waist + C @ (self.rack(-1) + V(0, y, z)), 'front': waist + C @ (self.rack(1) + V(0, y, z)), 'front2': waist + C @ self.rack(1) + V(0, y, z), 'back2': waist + C @ self.rack(-1) + V(0, y, z), 'hips': hips + P @ (V(0, 0, self.lap()) + V(0, y, z))}[self.barf] + Yw @ V(sd * half, 0, 0)
+                    y, z = p['bar'] * S; v = V(0, y, z); at = {'w': lambda: v, 'sh': lambda: mid + v, 'c': lambda: waist + C @ v, 'press': lambda: mid + C @ v, 'back': lambda: waist + C @ (self.rack(-1) + v), 'front': lambda: waist + C @ (self.rack(1) + v), 'front2': lambda: waist + C @ self.rack(1) + v, 'back2': lambda: waist + C @ self.rack(-1) + v, 'hips': lambda: hips + P @ (V(0, 0, self.lap()) + v)}[self.barf]() + Yw @ V(sd * half, 0, 0)
                     if self.g.get('zbar'):      # on rails: straight up from the lowest point
                         q = self.P[self.n // 2]; low = mid + C @ V(0, *(q['bar'] * S)); far = np.linalg.norm(at - mid - Yw @ V(sd * half, 0, 0) - (low - mid)); at = low + far * unit(V(0, 1, self.g.get('rail', 0))) + Yw @ V(sd * half, 0, 0)
                     elif self.g.get('rail') and self.root == 'fix':
@@ -280,7 +280,9 @@ class Flow:
         return c[side]
 
     def lap(self):
-        q = self.b.rig.rest; m = (abs(q[:, 1] - self.b.p['hips'][1] - .02) < .03) & (abs(q[:, 0]) < .12); return q[m, 2].max() - self.b.p['hips'][2] + .015
+        b = self.b
+        if 'lap' not in b.__dict__: q = b.rig.rest; m = (abs(q[:, 1] - b.p['hips'][1] - .02) < .03) & (abs(q[:, 0]) < .12); b.lap = q[m, 2].max() - b.p['hips'][2] + .015
+        return b.lap
 
     def foot_mid(self, pose):
         b = self.b; f = V(0, 0, .5 * (b.toe + b.heel) - .01 - b.p['ankleR'][2]); q = [pose['feet'][k][0] + pose['feet'][k][1] @ f for k in 'LR' if self.leg[k] == 'plant' and k in self.g.get('stand', 'LR')]
@@ -438,7 +440,7 @@ class Flow:
                 if prop is not None and (k in held or not held): pts.append(prop @ M[J.index('grip' + k)][:, :3].T + M[J.index('grip' + k)][:, 3] if held else prop + bars[i])
                 arm = self.arm_skin(k); pts.append(arm.pose(M)); give = np.concatenate([np.zeros(sum(map(len, pts[:-1]))), np.full(arm.n, .016)]); pts = np.concatenate(pts)      # an arm may rest on the body
                 if q is None: q = body.pose(M); nor = np.einsum('kij,kj->ki', M[own][:, :, :3], out)
-                d2 = (pts ** 2).sum(1)[:, None] + (q ** 2).sum(1) - 2 * pts @ q.T; at = d2.argmin(1); v = q[at] - pts; far = np.linalg.norm(v, axis=1); along = (v * nor[at]).sum(1); along = along - give; m = (along > .55 * far - give) & (far < .14) & (b.soft[at] < .5) & (along > .006)
+                at = fast.nearest(pts, q); v = q[at] - pts; far = np.linalg.norm(v, axis=1); along = (v * nor[at]).sum(1); along = along - give; m = (along > .55 * far - give) & (far < .14) & (b.soft[at] < .5) & (along > .006)
                 if self.arm[k] == 'fk' and self.P[0]['eb' + k] > 125 and self.P[0]['u' + k][1] > .3: m &= ~b.skull[at]
                 if not m.any(): continue
                 deep[i:i + rng, j] = along[m].max() - .004; P = pts[m]; P = P[:: max(1, len(P) // 24)]; R = q[None] - P[:, None]; t = np.einsum('pqc,dc->dpq', R, d); side = (R ** 2).sum(2)[None] - t ** 2; jobs.append((i, j, np.maximum(0, np.where((side < .024 ** 2) & (t > 0), t, 0).max(2) - give[m][:: max(1, m.sum() // 24)][:len(P)]).max(1)))
@@ -472,7 +474,7 @@ class Flow:
                     if self.arm[k] in ('flat', 'on', 'head'): continue
                     pts = hand[k].pose(M); slack = np.full(len(pts), .005)
                     if prop is not None and (k in held or not held): w = prop @ M[J.index('grip' + k)][:, :3].T + M[J.index('grip' + k)][:, 3] if held else prop + bars[i]; pts = np.concatenate([pts, w]); slack = np.concatenate([slack, np.full(len(w), .004)])
-                    d2 = (pts ** 2).sum(1)[:, None] + (q ** 2).sum(1) - 2 * pts @ q.T; at = d2.argmin(1); v = q[at] - pts; far = np.linalg.norm(v, axis=1); along = (v * nor[at]).sum(1); deep = np.where((along > .55 * far) & (far < .13) & (b.soft[at] < .5) & ~(behind[k] & b.skull[at]), along - slack, 0); m = deep.argmax()
+                    at = fast.nearest(pts, q); v = q[at] - pts; far = np.linalg.norm(v, axis=1); along = (v * nor[at]).sum(1); deep = np.where((along > .55 * far) & (far < .13) & (b.soft[at] < .5) & ~(behind[k] & b.skull[at]), along - slack, 0); m = deep.argmax()
                     if deep[m] > 0: need[i:i + rng, j] = nor[at[m]] * (deep[m] + .002) if self.arm[k] != 'hang' or self.g.get('free') else V(0, 0, deep[m] + .002)
                 if both and need[i].any() and 'hang' not in self.arm.values():
                     v = need[i][np.linalg.norm(need[i], axis=1).argmax()].copy(); deep = np.linalg.norm(v); v[0] = 0; front = Ws[i]['pose']['chest'] @ Z; front = unit(V(0, front[1], front[2])); front = unit(V(0, max(front[1], -.3), front[2])); v = unit(.6 * v + deep * front) * max(deep, .02) if v @ front > -.3 * deep else v; need[i:i + rng] = v

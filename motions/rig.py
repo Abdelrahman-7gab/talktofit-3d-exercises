@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import numpy as np
+import fast
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,8 +51,4 @@ class Rig:
 
     def pose(self, M):
         """Plain blend of the joint matrices (n, 3, 4). Good enough for checks."""
-        out = np.zeros_like(self.rest)
-        b = self.bones
-        p = np.einsum('kij,kj->ki', M[b][:, :, :3], self.bind[:, :3]) + M[b][:, :, 3] * self.bind[:, 3:]
-        np.add.at(out, self.owner, p)
-        return out
+        return fast.skin(np.asarray(M, float), self.owner, self.bones, self.bind, len(self.rest))

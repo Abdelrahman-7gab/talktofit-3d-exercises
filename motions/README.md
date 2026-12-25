@@ -10,7 +10,7 @@ One line of code describes one exercise: a few key poses, their timing, what the
 - `muscles.py`: the muscle areas on the skin.
 - `names.txt`: the list of exercise names.
 
-You need Python 3.10 or newer and numpy. Run everything from the top folder.
+You need Python 3.10 or newer and numpy. Numba is optional: with it (`pip install numba`) a build is about three times as fast and gives the same movements; the first run compiles for a few seconds. Run everything from the top folder.
 
 ```bash
 python3 motions/build.py barbell-squat   # make the clips of one or more exercises
