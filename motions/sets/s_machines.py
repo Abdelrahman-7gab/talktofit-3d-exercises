@@ -201,6 +201,8 @@ for e in ALL:
     if lean < -95:
         if rack: P = on_bench(e, 'olympic-decline-bench'); hooked(e, P, .135, (.632, .535), (0, .95, -.30), (0, .30, .95))
         else: P = on_bench(e, 'ab-bench'); hooked(e, P, .15, (.547, .652), (0, .80, .60), (0, -.60, .80))
+        if n in ('Decline Crunch', 'Decline Sit-Up', 'Dumbbell Decline Crunch Behind Head'):      # the chest lifts, so the hips carry the body
+            pads_ = P.spots('back|seat|^pad', 'uphol'); near = min(pads_, key=lambda q: abs(q['mid'][2] - s['base']['hip'][2])); s['modes']['sit'] = pads(P, (('pelvis',), near, UP, None)) + [('hips', lambda sw, p, z=s['base']['hip'][2]: V(0, 0, z), (0, 0, 1))]
     elif lean < -80: on_bench(e, 'olympic-flat-bench' if rack else 'bench-0')
     elif lean < -55: on_bench(e, 'olympic-incline-bench' if rack else 'bench-30')
     else: on_bench(e, 'bench-45')

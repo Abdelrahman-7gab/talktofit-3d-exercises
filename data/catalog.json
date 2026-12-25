@@ -10836,9 +10836,9 @@
     "region": "elbows"
    },
    {
-    "id": "front",
-    "label": "Weight drifts forward",
-    "region": "arms"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 102,
@@ -19768,11 +19768,6 @@
     "region": "torso"
    },
    {
-    "id": "slouch",
-    "label": "Upper back slouches",
-    "region": "back"
-   },
-   {
     "id": "tempo",
     "label": "Rushing the reps",
     "region": "torso"
@@ -20868,9 +20863,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 167,
@@ -20926,9 +20921,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 132,
@@ -21050,9 +21045,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 224,
@@ -21348,9 +21343,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 168,
@@ -21526,9 +21521,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 124,
@@ -21580,9 +21575,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 131,
@@ -21634,9 +21629,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 103,
@@ -21688,9 +21683,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 137,
@@ -21742,9 +21737,9 @@
     "region": "knees"
    },
    {
-    "id": "stiff",
-    "label": "Catching with stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    }
   ],
   "frames": 125,
@@ -22184,9 +22179,9 @@
   ],
   "mistakes": [
    {
-    "id": "knees",
-    "label": "Knees cave in",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    },
    {
     "id": "back",
@@ -22540,9 +22535,9 @@
     "region": "back"
    },
    {
-    "id": "stiff",
-    "label": "Landing on stiff legs",
-    "region": "knees"
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
    },
    {
     "id": "lean",

@@ -53,8 +53,8 @@ ex('Band Hip Abduction', 'ab g.7', [dict(haL=8, side=0), dict(haL=36, side=-6, p
 def side_cable(hold):
     def g_(g): p = g.side_tower(.95, .16); c = g.cuff('L'); g.cable(p, c); hold and (g.tube(g.grip('R', 0) - Y * .10, g.grip('R', 0) + Y * .10, .016), [g.beam(g.grip('R', 0) + Y * y, V(1.05, g.grip('R', 0)[1] + y, g.grip('R', 0)[2] * 0), .03) for y in (-.1, .1)])
     return g_
-ex('Cable Hip Abduction', 'ab g.7', [dict(haL=-6, side=0), dict(haL=32, side=-6, pside=-4)], 3.0, None, {**STANDR, **HIPS, 'hfL': 10, 'apL': -6}, gear=side_cable(False), camera=(.45, .2, 1), **FK1)
-ex('Standing Cable Hip Abduction', 'ab g.7', [dict(haL=-6, side=0), dict(haL=34, side=-6, pside=-4)], 3.0, None, {**STANDR, **HIPS, 'hfL': 10, 'apL': -6, 'h': (.52, 1.12, .12), 'th': (0, 1, 0), 'elR': (.4, -1, -.4)}, armR='ik', hand='w', rig='grip', gear=side_cable(True), camera=(.45, .2, 1), **FK1)
+ex('Cable Hip Abduction', 'ab g.7', [dict(haL=-2, side=0), dict(haL=32, side=-6, pside=-4)], 3.0, None, {**STANDR, **HIPS, 'hfL': 17, 'apL': -6}, gear=side_cable(False), camera=(.45, .2, 1), **FK1)
+ex('Standing Cable Hip Abduction', 'ab g.7', [dict(haL=-2, side=0), dict(haL=34, side=-6, pside=-4)], 3.0, None, {**STANDR, **HIPS, 'hfL': 17, 'apL': -6, 'h': (.52, 1.12, .12), 'th': (0, 1, 0), 'elR': (.4, -1, -.4)}, armR='ik', hand='w', rig='grip', gear=side_cable(True), camera=(.45, .2, 1), **FK1)
 def kick_tower(g):
     g.box([.022 * g.b.h, .03 * g.S, .03], [.16, .06 * g.S, .34], DARK)
     p = g.tower(.95, .16, back=1); g.cable(p, g.cuff('L')); y, z = g.mid(0)[1:]; g.tube([-.27, y, z], [.27, y, z], .015); [g.beam([s * .26, y, z], [s * .26, y, 1.11], .035) for s in (-1, 1)]
@@ -87,7 +87,7 @@ wk = stride({**CHEST, 'kn': (.35, 0, 1)}, L=.17, knee=.05)
 ex('Banded Monster Walk', 'ab g.9 q.5', [{**k, 'drop': .105, 'fpL': 0, 'fpR': 0} for k in wk], 2.6, [0, .25, .5, .75], {'fw': .125, 'fo': 6, 'lean': 28}, flow=True, root='high', lift=0, gear=lambda g: loop(g, 'shin', .10, .085, .04))
 # --- calves
 EDGE = dict(fw=.055, fo=4, kn=(.05, 0, 1), lean=1); UPD = [dict(fp=-17), dict(fp=36)]; CR = dict(ball=True, root='bal'); ST_ = dict(drop=-1.)
-def block(h, w=.46): return lambda g: g.box([0, h * g.S / 2, g.b.ball[2] + .10], [w, h * g.S, .26], WOOD if h > .12 else DARK, .01)
+def block(h, w=.46): return lambda g: g.box([0, h * g.S / 2, g.b.ball[2] + .03], [w, h * g.S, .26], WOOD if h > .12 else DARK, .01)
 def calf(name, m='ca', base={}, h=.10, gear=None, sec=2.8, times=(.05, .40, .52, .93), keys=UPD, **kw):
     ex(name, m, [{**ST_, **k} for k in keys], sec, times, {**EDGE, 'fy': h, 'hip': (0, 0, .055), **HIPS, **base}, gear=lambda g: (block(h)(g), gear(g) if gear else 0), **{**CR, 'camera': (1, .2, .55), **kw})
 calf('Kettlebell Calf Raise', base=HANG, prop='kettlebell', held='LR')
@@ -97,7 +97,7 @@ ONE1 = {'fwR': .03, 'hfL': 4, 'kbL': 62, 'apL': 20, 'uL': (.24, -1, .05), 'elL':
 calf('Single-Leg Standing Calf Raise', base={**ONE1, **POLE}, **{**ON1, 'root': 'high'}, rig='grip'); calf('Dumbbell Single Leg Calf Raise', base={**ONE1, **HANG, **POLE}, prop='dumbbell', held='L', **{**ON1, 'root': 'high'})
 calf('Eccentric Calf Lowers', base={**POLE, 'uL': LOOSE['u'], 'elL': LOOSE['el'], 'ebL': 14, 'twL': 72}, h=.16, keys=[dict(fp=36), dict(fp=-20)], sec=4.8, times=(.04, .70, .76, .94), armR='ik', hand='w', soft=True, rig='grip', gear=rail, root='high')
 def calf_machine(g):
-    for s, k in SIDES_: on = g.lay(lambda i, k=k: g.at('shoulder' + k, i) * V(.84, 1, 1) + V(0, .05, .01), Y, ('chest', 'head', 'upper' + k), .10, .05, axis=Z); g.move(1, .10, .085, PAD, lambda i, q=on: q(i) - Z * .11, lambda i, q=on: q(i) + Z * .11); g.move(1, .045, .045, FRAME, lambda i, k=k: g.at('shoulder' + k, i) * V(.80, 1, 1) + V(0, .13, .10), lambda i, k=k: V(g.at('shoulder' + k, 0)[0] * .80, 1.42 * g.S, .72))
+    for s, k in SIDES_: on = g.lay(lambda i, k=k: g.at('shoulder' + k, i) * V(.84, 1, 1) + V(0, .05, .01), Y, ('chest', 'upper' + k), .10, .05, axis=Z); g.move(1, .10, .085, PAD, lambda i, q=on: q(i) - Z * .11, lambda i, q=on: q(i) + Z * .11); g.move(1, .045, .045, FRAME, lambda i, k=k: g.at('shoulder' + k, i) * V(.80, 1, 1) + V(0, .13, .10), lambda i, k=k: V(g.at('shoulder' + k, 0)[0] * .80, 1.42 * g.S, .72))
     g.tower(.70, .55, back=1, height=1.95); y, z = g.mid(0)[1:]; [g.tube(g.grip(k, 0) - X * .06, g.grip(k, 0) + X * .06, .015, RUBBER) for k in 'LR']
     [g.move(1, .03, .03, FRAME, lambda i, k=k: g.grip(k, i), lambda i, k=k: g.at('shoulder' + k, i) * V(.80, 1, 1) + V(0, .10, .14)) for k in 'LR']
 RACKH = dict(u=(.18, -.75, .75), el=(.4, -1, 0), eb=112, tw=150)

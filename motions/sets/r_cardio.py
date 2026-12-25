@@ -170,7 +170,7 @@ PB = dict(fw=.055, fo=5, kn=(.12, .2, 1), h=(.265, .92, .80), th=(0, 1, 0), el=(
 def pull(p):
     f = lambda q: foot(1 - q % 1, .30, .26, .60, .09, .0, 22, -8); return {**both(f(p), f(p + .5)), 'hip': (0, 0, -.16), 'drop': .13 + .006 * cos(2 * p), 'lean': -8, 'pside': 2 * sin(p)}
 cycle('Sled Pull', 'q g.8 ub.7 ca.6 bi.4 fa.5', pull, 1.35, base=dict(fw=.07, fo=8, kn=(.2, .2, 1), h=(.16, .98, .40), th=(0, 1, .2), el=(.4, -1, -.3)), arm='ik', hand='w', soft=True, rig='grip', gear=sled(1.25, strap=True), camera=(1, .18, .5))
-GU = dict(h=(-.075, .06, .25), th=(-.45, .8, -.3), el=(.35, -1, .1)); JAB = dict(h=(-.13, .06, .63), th=(-1, .1, 0), el=(.8, -.7, 0))
+GU = dict(h=(-.055, .11, .17), th=(-.35, .1, -1), el=(.12, -1, .1)); JAB = dict(h=(-.13, .06, .63), th=(-1, .1, 0), el=(.8, -.7, 0))
 def side(k, s): return {n + s: v for n, v in k.items()}
 FIGHT = dict(fzR=.17, fzL=-.17, fw=.085, foR=-4, foL=34, fpL=16, kn=(.2, 0, 1), drop=.035, **GU)
 g0 = dict(turn=-14, twist=-10); jab = {**side(JAB, 'R'), 'twist': -26, 'pturn': -8, 'hip': (0, 0, .03)}; cross = {**side(JAB, 'L'), 'twist': 24, 'pturn': 16, 'hip': (0, 0, .05), 'fpL': 34, 'foL': 12, 'side': 0}

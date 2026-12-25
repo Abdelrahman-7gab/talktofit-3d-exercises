@@ -38,7 +38,7 @@ seq('Barbell Clean and Jerk', PCM, [(0, FLOOR_), (.09, KNEE), (.145, POWER), (.1
 JM = 'fd sd.7 tr.8 q.7 g.6 ca.4 co.4'
 seq('Push Jerk', JM, [(0, RACK), (.14, RACK), (.26, DIPJ), (.35, DRIVE), (.44, JCATCH), (.57, OH), (.70, OH), (.85, {**RACK, 'drop': .02})], 3.8, CB, **{**OL, 'shy': False}, quick=[(0.26, 0.44)]); seq('Split Jerk', JM, [(0, RACK), (.10, RACK), (.20, DIPJ), (.28, DRIVE), (.36, SCATCH), (.46, SCATCH), (.60, REC), (.70, OH), (.77, OH), (.89, {**RACK, 'drop': .02})], 4.6, CB, **{**OL, 'shy': False}, quick=[(0.2, 0.36)])
 # snatch grip
-SN = {**CB, 'gw': .250}; SF = dict(drop=.225, lean=60, bar=(-.60, -.02), nod=-14); SK = dict(drop=.10, lean=56, bar=(-.60, .0), nod=-10); SH_ = dict(drop=.050, lean=48, bar=(-.60, .02), nod=-8); SP = dict(drop=.050, lean=8, bar=(-.56, .10)); ST_ = dict(drop=.004, lean=0, bar=(-.60, .08))
+SN = {**CB, 'gw': .285}; SF = dict(drop=.225, lean=60, bar=(-.60, -.02), nod=-14); SK = dict(drop=.10, lean=56, bar=(-.60, .0), nod=-10); SH_ = dict(drop=.050, lean=48, bar=(-.60, .02), nod=-8); SP = dict(drop=.050, lean=8, bar=(-.56, .10)); ST_ = dict(drop=.004, lean=0, bar=(-.60, .08))
 SE = dict(drop=-.026, lean=-7, fp=27, bar=(-.46, .13), el=(1, .3, -.3), sh=(0, .055, 0)); SHI = dict(drop=-.004, lean=-3, fp=12, bar=(-.10, .20), el=(1, .8, -.1), sh=(0, .05, 0)); TURN = dict(drop=.03, lean=0, bar=(.26, .10), el=(1, .0, .3), sh=(0, .04, 0))
 def soh(d=.004, lean=1, z=-.03): return dict(drop=d, lean=lean, bar=(.55, z), el=(1, -.2, .3), sh=(0, .035, 0))
 SM_ = 'g q.8 h.7 tp.9 ub.7 sd.6 fd.4 ca.4 lb.6'; DOWNS = dict(drop=.02, lean=4, bar=(-.05, .24), el=(.75, -.1, -1))
@@ -113,7 +113,7 @@ SIMPLE = lambda air: [(0, SD), (.10, SD), (.32, LO_), (.43, MID_), (.56, air), (
 jump('Vertical Jump', SIMPLE(fly(.34, u=(.24, .9, .9), eb=20)), 2.9); jump('Jump Squats', [(0, dict(drop=.24, lean=30, u=(.24, -.55, .80), eb=70)), (.26, MID_), (.42, fly(.24, u=(.26, -1, -.25))), (.58, {**LN, 'drop': .05, 'lean': 10, 'fp': 12})], 1.9)
 HOLDE = dict(u=(.40, -1, .35), eb=92, tw=90)
 jump('Pogo Hops', [(0, dict(drop=.022, lean=2, fp=6)), (.5, fly(.11, fp=36, u=HOLDE['u'], eb=92))], .62, 'ca q.4', {**HOLDE}, load=0); 
-jump('Tuck Jump', [(0, SD), (.10, SD), (.30, LO_), (.41, MID_), (.54, dict(drop=-.40 / 1.82, fy=.70, fz=.20, fp=14, kn=(.15, .5, 1), lean=14, bend=8, u=(.15, -.35, 1), eb=60)), (.67, {**LN, 'drop': .04, 'lean': 10, 'fp': 12}), (.77, LN), (.93, SD)], 2.3, JM_ + ' hf.6')
+jump('Tuck Jump', [(0, SD), (.10, SD), (.30, LO_), (.41, MID_), (.54, dict(drop=-.40 / 1.82, fy=.88, fz=.24, fp=14, kn=(.15, .5, 1), lean=14, bend=8, u=(.15, -.35, 1), eb=60)), (.67, {**LN, 'drop': .04, 'lean': 10, 'fp': 12}), (.77, LN), (.93, SD)], 2.3, JM_ + ' hf.6')
 jump('Snap Down Landing', [(0, dict(drop=-.050, fp=30, lean=-1, u=(.16, 1, .10), eb=6)), (.30, dict(drop=-.050, fp=30, lean=-1, u=(.16, 1, .10), eb=6)), (.38, dict(drop=.05, fp=6, lean=14, u=(.20, .0, 1), eb=20)), (.45, dict(drop=.145, lean=36, u=(.24, -.95, -.10), eb=20)), (.49, dict(drop=.150, lean=37, u=(.24, -.95, -.20), eb=20)), (.68, dict(drop=.150, lean=37, u=(.24, -.95, -.20), eb=20)), (.84, dict(drop=.03, lean=10, u=(.20, -.2, 1), eb=20))], 3.6)
 jj = lambda t: None
 jump('Jumping Jack', [(0, dict(fw=.045, u=(.16, -1, .05), drop=.012, fp=4)), (.25, dict(fw=.12, u=(1, -.05, .10), drop=-.064, fy=.06, fp=26)), (.5, dict(fw=.185, u=(.24, 1, .05), drop=.028, fp=8)), (.75, dict(fw=.12, u=(1, -.05, .10), drop=-.064, fy=.06, fp=26))], 1.2, 'ca sd.8 ab.6 q.6 ad.5', dict(eb=10, tw=90, el=(.2, -.2, -1)), camera=(.4, .16, 1))

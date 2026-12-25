@@ -37,7 +37,7 @@ def preacher(g, sides=.50):
     h = g.pad(('pelvis', 'thigh'), UP_, (.36, .34, .08), centre=g.at('hips') * V(0, 1, 1) + V(0, 0, .04)); g.beam([0, .03, h[2]], [0, h[1] - .07, h[2]], .07); g.beam([0, .03, h[2] - .15], [0, .03, k[2] + .12], .06); [g.box([0, .025, z], [.55, .05, .07]) for z in (h[2] - .15, k[2] + .12)]
 PRE = dict(hip=(0, .56, -.34), lean=20, fw=.14, fo=18, fz=.10, kn=(.45, .4, 1), nod=8); PU_ = (.0, -.80, .72); PE = (0, -.7, -.8)
 def pre(name, m=BI, tw=2, prop='ez', held=None, eb=(14, 122), e=(0, 0, 0), gear=preacher, **kw): curl(name, m, [dict(eb=eb[0]), dict(eb=eb[1])], {**PRE, 'u': PU_, 'el': V(*PE) + V(*e), 'tw': tw}, prop, held, root='fix', gear=gear, camera=(1, .26, .6), **kw)
-pre('EZ Bar Preacher Curl', tw=14); pre('EZ Bar Reverse Preacher Curl', 'fa bi.7', 164, eb=(14, 112)); pre('Dumbbell Preacher Curl', prop='dumbbell', held='LR'); pre('Dumbbell Hammer Preacher Curl', HM, 88, 'dumbbell', 'LR')
+pre('EZ Bar Preacher Curl', tw=14); pre('EZ Bar Reverse Preacher Curl', 'fa bi.7', 164, eb=(14, 112)); pre('Dumbbell Preacher Curl', prop='dumbbell', held='LR', e=(-.16, 0, 0)); pre('Dumbbell Hammer Preacher Curl', HM, 88, 'dumbbell', 'LR')
 def preacher_machine(g):
     preacher(g); ax = (g.at('elbowL') + g.at('elbowR')) / 2; [g.lever(ax, lambda i: g.mid(i), s * .34) for s in (-1, 1)]; g.bar(.06); [g.beam([s * .34, 0, ax[2]], [s * .34, ax[1], ax[2]], .05) for s in (-1, 1)]; g.tower(ax[2] + .62, .5, back=1, height=1.5)
 pre('Machine Preacher Curl', prop=None, gear=preacher_machine)

@@ -61,7 +61,7 @@ eplank('Body Saw', 'co fd.6 la.4 g.3', [ep(-8), ep(30)], 3.4, REP, base=dict(fy=
 a, back, L = plank(0); ex('Hand Plank', 'co fd.5 tr.3 g.3 q.3', [dict(lean=90 - a, ap=a - 24), dict(lean=90 - a + .4, ap=a - 24, bend=1)], 4.0, HOLD, {'h': (.19, 0, 0), 'el': (.6, .1, -.8), 'pin': (0, 0, -back - L), **PLEG}, root='pin', at='tips', leg='fk', arm='flat', gear=matf(-1.7, .35), camera=(1, .22, .4))
 # climbing: the shoulders stay over the hands
 SH = dict(root='pin', at='shoulders', leg='fk', arm='flat', camera=(1, .22, .45)); 
-def climber(name, m, sec=1.3, **kw): y = L_ * np.sin(np.radians(a)) + .205; b = dict(hf=15.5, kb=5, ap=-14); u = dict(hfL=133, kbL=139, apL=26); w = dict(hfR=133, kbR=139, apR=26); mid = dict(hfL=74, kbL=104, hfR=74, kbR=104, apL=14, apR=14); ex(name, m, [{**b, **u}, {**b, **mid}, {**b, **w}, {**b, **mid}], sec, None, {'h': (.19, 0, .02), 'el': (.6, .1, -.8), 'lean': 88, 'pin': (0, y, 0), 'ha': 2, 'nod': -10}, flow=True, **{**SH, **kw})
+def climber(name, m, sec=1.3, **kw): y = L_ * np.sin(np.radians(a)) + .272; b = dict(hf=15.5, kb=5, ap=-14); u = dict(hfL=133, kbL=139, apL=26); w = dict(hfR=133, kbR=139, apR=26); mid = dict(hfL=74, kbL=104, hfR=74, kbR=104, apL=14, apR=14); ex(name, m, [{**b, **u}, {**b, **mid}, {**b, **w}, {**b, **mid}], sec, None, {'h': (.19, 0, .02), 'el': (.6, .1, -.8), 'lean': 84, 'pin': (0, y, 0), 'ha': 2, 'nod': -10}, flow=True, **{**SH, **kw})
 climber('Mountain Climber', 'co hf.8 fd.5 q.4')
 bd = {**QUAD}; ex('Bird Dog', 'co g.8 lb.7 fd.4', alt(dict(), dict(hL=(.16, .545, 1.08), hfR=-2, kbR=5, apR=10)), 6.0, ALT, {**bd}, root='fix', leg='fk', arm='flat', gear=matf(-1.0, .85), camera=(1, .25, .45)); ALL[-1]['spec']['base'].update(hip=(0, .490, 0)); ALL[-1]['spec']['base'].pop('pin')
 def crawl(d): 
@@ -80,7 +80,7 @@ def copen(g): q = g.at('ankleR'); (g.slab([q[0] + .02, q[1] - .055, 0], UP_, (.4
 ex('Copenhagen Plank', 'ad ob.8 co.7 g.3', [dict(pside=95, side=-21, haL=2, haR=-2), dict(pside=87, side=0, haL=1, haR=1)], 3.6, REP, {**SP, 'pin': (.64, .575, 0), 'hfL': 30, 'kbL': 60, **{**UPARM}}, root='pin', at='ankleR', leg='fk', camera=(.25, .22, 1), gear=copen)
 # --- hanging and on the bars
 def hang(name, m, hi, lo={}, sec=3.2, base={}, gear=rack, **kw): ex(name, m, [dict(hf=-2, kb=8, bar=(.75, 0), lean=-1, **lo), {'bar': (.74, .06), 'lean': -8, **hi}], sec, REP, {'pin': (0, H, 0), 'gw': .165, 'th': OV, 'el': (1, -.7, -.1), 'ha': 2, 'ap': 26, **base}, arm='bar', barf='sh', root='pin', at='hands', leg='fk', rig='grip', gear=gear, camera=(1, .10, .8), **kw)
-hang('Hanging Knee Raises', 'co hf.8 fa.3', dict(hf=112, kb=112, bend=14)); hang('Hanging Leg Raise', 'co hf.9 fa.3', dict(hf=94, kb=6, bend=8, lean=-12)); hang('Toes-to-Bar', 'co hf.9 la.5 fa.4', dict(hf=158, kb=4, bend=22, lean=-52, bar=(.55, .36), nod=8), sec=3.4)
+hang('Hanging Knee Raises', 'co hf.8 fa.3', dict(hf=112, kb=112, bend=14)); hang('Hanging Leg Raise', 'co hf.9 fa.3', dict(hf=94, kb=6, bend=8, lean=-12)); hang('Toes-to-Bar', 'co hf.9 la.5 fa.4', dict(hf=140, kb=4, bend=24, lean=-40, bar=(.60, .30), nod=8), sec=3.4)
 UPB = dict(hip=(0, 1.300, 0), lean=1)
 def dipk(name, m, hi, base={}, sec=3.0, times=REP, gear=bars, **kw): ex(name, m, [{**UPB, 'hf': -2, 'kb': 8}, {**UPB, 'lean': -4, **hi}] if times is REP else [{**UPB, **hi}, {**UPB, **hi, 'lean': 2}], sec, times, {**DIP, 'ap': 26, **base}, **{**DK, 'gear': gear, **kw})
 dipk('Dip Bar Knee Raise', 'co hf.8 tr.3', dict(hf=106, kb=108, bend=12)); 

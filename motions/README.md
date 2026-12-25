@@ -7,6 +7,7 @@ One line of code describes one exercise: a few key poses, their timing, what the
 - `gear.py`, `shapes.py`: draw cables, bands, weights and simple benches around the finished movement.
 - `gym.py`, `gym/`: put a machine from gym3d in place and move its parts along.
 - `mistakes.py`: two or three common mistakes for every exercise, made from the correct form.
+- `inside.py`: measures how deep a body goes into itself. The build eases a mistake back until the legs, trunk and arms no longer pass through each other, and prints `INTO` when that is not enough.
 - `muscles.py`: the muscle areas on the skin.
 - `names.txt`: the list of exercise names.
 

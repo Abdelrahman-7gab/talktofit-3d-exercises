@@ -53,7 +53,7 @@ ex('Landmine T Bar Rows', RM, [dict(h=(-.12, *down(50, .60)[1:])), dict(h=(-.12,
 # --- on a bench, chest down
 PI = dict(lean=56, hip=(0, .72, -.32), fw=.115, fo=8, fz=-.56, fp=40, kn=(.12, 0, 1), nod=-10)
 def prow(name, m=RM, top=(.05, -.28, .0), el=(.2, -.1, -1), th=None, base=PI, prop='dumbbell', held='LR', low=None, **kw): ex(name, m, [dict(h=low or down(base['lean'], .61)), dict(h=top)], 3.2, REP, {**base, 'th': th or NT(base['lean']), 'el': el}, prop=prop, held=held, **{**PIK, 'arm': 'ik', 'rig': 'grip', **kw})
-prow('Chest-Supported Dumbbell Row', el=(.6, -.1, -1), top=(.13, -.22, .02)); prow('Dumbbell Incline Row (Elbows In)', 'la ub.9 rd.5 bi.6')
+prow('Chest-Supported Dumbbell Row', el=(.6, -.1, -1), top=(.13, -.33, .02)); prow('Dumbbell Incline Row (Elbows In)', 'la ub.9 rd.5 bi.6')
 def tmachine(g):
     prone_incline()(g); q = V(0, .30, g.at('hips')[2] - .55); h = lambda i: g.mid(i); D = max(np.linalg.norm(h(i) - q) for i in range(g.n)); u = lambda i: unit(h(i) - q); e = lambda s: (lambda i: q + u(i) * (D + s)); 
     for s in (-1, 1): off = V(s * .45, 0, 0); g.move(1, .045, .045, FRAME, lambda i, o=off: q + o, lambda i, o=off: h(i) + o)

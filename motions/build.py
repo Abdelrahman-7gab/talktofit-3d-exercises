@@ -11,6 +11,7 @@ from flow import Flow, probe
 from gear import Gear, BAND, DARK, PAD
 from gym import surface, matrix, part, spread
 import lib, mistakes, muscles
+from inside import SHARES, excess, inside
 
 FPS, DATA = 30, ROOT / 'data'
 SETS = sorted(p.stem for p in (ROOT / 'motions/sets').glob('*.py'))
@@ -45,6 +46,10 @@ def solve(b, ex, spec, keys):
     up = spec['modes'].get('raised')      # metres(S): the whole body stands on something of that height
     if up: up = up(S); Ms[:, :, 1, 3] += up; bars[:, 1] += up; Ws = [{k: v + np.array([0, up, 0]) if isinstance(v, np.ndarray) and v.shape == (3,) else v for k, v in w.items()} for w in Ws]
     return Ms, Ws, bars
+
+def rough(b, ex, spec, keys):
+    """The poses without the arms cleared of the body and the equipment, which is most of the work: enough to see the legs and trunk."""
+    return np.asarray(Flow(b, spec, keys).run()[0])
 
 def hung(b, ex, flow):
     """What the equipment has near the hands: handles, levers and plates that go with them, and for a hanging body the bar."""
@@ -97,10 +102,17 @@ def guide(b, ex, m, good, wrong, camera, room):
 def _build(ex, sex):
     b, sha, areas = body(ex['rig'], sex); rig = b.rig; b.stands = {}
     count = round(ex['seconds'] * FPS); keys = count // 2; good = Ms, Ws, bars = solve(b, ex, ex['spec'], keys); gear = equip(b, ex, good)
-    wrong, extra_notes = {}, []
+    wrong, extra_notes = {}, []; clean = inside(rig, Ms)
     for m in mistakes.of(ex) if WRONG else ():
         if m[4] is None: wrong[m[0]] = m, None, None; continue
-        n = keys if len(ex['spec']['keys']) > 5 else max(18, round(keys * .6)); live = solve(b, ex, mistakes.spoil(b, ex, m), n); g = equip(b, ex, good, live, gear.good); wrong[m[0]] = m, live, g
+        n = keys if len(ex['spec']['keys']) > 5 else max(18, round(keys * .6)); tried = []
+        for amount in SHARES:       # as much of the mistake as a body can do
+            if amount > SHARES[-1]:     # tried roughly first, and solved in full only when the legs pass: the solving is what takes time
+                if {'legs', 'lap'} & set(excess(clean, inside(rig, rough(b, ex, mistakes.spoil(b, ex, m, amount), 18)))): continue
+            live = solve(b, ex, mistakes.spoil(b, ex, m, amount), n); over = excess(clean, inside(rig, live[0])); tried.append((sum(over.values()), -amount, live, over))
+            if not over: break
+        else: _, _, live, over = min(tried, key=lambda t: t[:2]); extra_notes.append(f'INTO {m[0]} ' + ' '.join(f'{k} {1000 * v:.0f}' for k, v in over.items()))
+        g = equip(b, ex, good, live, gear.good); wrong[m[0]] = m, live, g
         if [p[:3] for p in g.moving] != [p[:3] for p in gear.moving] or g.rigid != gear.rigid: extra_notes.append(f'PARTS {m[0]}')
         i = np.linspace(0, keys, 25).astype(int); j = np.linspace(0, n, 25).astype(int); far = np.linalg.norm(Ms[i][:, :, :, 3] - live[0][j][:, :, :, 3], axis=2).max()
         if far < .037: extra_notes.append(f'SAME {m[0]} {1000 * far:.0f}')
@@ -150,7 +162,7 @@ def _build(ex, sex):
             for k, a in g.arrays()[1].items(): arrays[id_ + k[4:]] = a
     if gear.mesh.v:
         gear.mesh.save(DATA / 'equipment', '.new-' + ex['id'] + sex); t = DATA / 'equipment' / ('.new-' + ex['id'] + sex + '.bin'); name = 'set-' + hashlib.sha256(t.read_bytes()).hexdigest()[:12]
-        t.rename(DATA / 'equipment' / (name + '.bin')); (DATA / 'equipment' / ('.new-' + ex['id'] + sex + '.json')).rename(DATA / 'equipment' / (name + '.json')); header['stationary'] = name
+        t.replace(DATA / 'equipment' / (name + '.bin')); (DATA / 'equipment' / ('.new-' + ex['id'] + sex + '.json')).replace(DATA / 'equipment' / (name + '.json')); header['stationary'] = name
     write(DATA / 'clips' / f"{ex['id']}-{sex}.bin", header, arrays)
     ang = lambda a, m, c: np.degrees(np.arccos(np.clip((a - m) @ (c - m) / np.linalg.norm(a - m) / np.linalg.norm(c - m), -1, 1)))
     R = lambda v: f'{min(v):.0f}..{max(v):.0f}'; slack = max(w['slack'] for w in Ws)
@@ -199,7 +211,7 @@ def main():
     jobs = [(i, s) for i in pick for s in os.environ.get('SEX', 'male female').split()]; quiet = True
     with ProcessPoolExecutor(9) as pool:
         for line in pool.map(build, jobs, chunksize=1):
-            if not quiet or line.startswith('FAIL') or any(w in line for w in ('REACH', 'WRIST', 'KNEE', 'ELBOW', 'TWIST', 'FLOOR', 'JERK', 'PARTS', 'SAME', 'MISS')): print(line)
+            if not quiet or line.startswith('FAIL') or any(w in line for w in ('REACH', 'WRIST', 'KNEE', 'ELBOW', 'TWIST', 'FLOOR', 'JERK', 'PARTS', 'SAME', 'MISS', 'INTO')): print(line)
     done = [e for e in lib.ALL if all((DATA / 'clips' / f"{e['id']}-{s}.bin").exists() for s in ('male', 'female'))]
     (DATA / 'catalog.json').write_text(json.dumps([dict(id=e['id'], name=e['name'], muscles=[dict(name=m, share=s) for m, s in e['muscles']], mistakes=[dict(id=m[0], label=m[1], region=m[2]) for m in mistakes.of(e)] if WRONG else [], frames=round(e['seconds'] * FPS), fps=FPS, set=e['set']) for e in done], indent=1)); print(len(pick), 'built,', len(done), 'in the catalogue')
 

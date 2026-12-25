@@ -77,7 +77,7 @@ def lowbox(g):
 ex('Single-Leg Barbell Squat (Low Box)', 'q g.9 ad.4 h.4', [dict(drop=.006, lean=6, hf=18, kb=20), dict(drop=.185, lean=40, hf=84, kb=16)], 4.2, LOWER, {**ONE_, **BACK}, legL='fk', lf='w', root='balx', gear=lowbox, **BB)
 H = .26
 ex('Single-Leg Step-Down', 'q g.8 ab.5 ca.3', [dict(drop=.006 - H / 1.82, lean=2, hf=14, kb=16), dict(drop=.115 - H / 1.82, lean=22, hf=34, kb=8, ap=-6)], 4.0, LOWER, {**ONE_, 'fyR': H, **HIPS}, legL='fk', lf='w', root='balx', gear=lambda g: g.box([.072, H * g.S / 2, .0], [.20, H * g.S, .40], WOODC))
-def lateral(k='L', deep=.20, arms={}): return {'drop': deep, 'lean': 36, 'hip': (-.32, 0, 0), 'fwL': .36, 'foL': 14, 'knL': (.25, 0, 1), 'foR': 4, **arms}
+def lateral(k='L', deep=.20, arms={}): return {'drop': deep, 'lean': 36, 'hip': (-.46, 0, 0), 'fwL': .36, 'foL': 14, 'knL': (.25, 0, 1), 'foR': 4, **arms}
 lunge('Bodyweight Alternating Lateral Lunge', 'ad g.9 q.9 h.35', LOOSE, {**lateral(), 'h': (0, 0, 0), **FRONT}, {}, root='bal')
 lunge('Dumbbell Lateral Lunge', 'ad g.9 q.9 h.35', GOBLET, lateral(arms=GOBLET), {}, root='bal', **{**GOB})
 COS = dict(fw=.27, fo=22, kn=(.6, 0, 1)); cos = lambda arms: {'drop': .268, 'lean': 26, 'hip': (-.375, 0, 0), 'fwL': .27, 'foL': 28, 'knL': (.75, 0, 1), 'fpR': -14, 'foR': 34, 'fyR': .012, **arms}

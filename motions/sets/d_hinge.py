@@ -5,12 +5,12 @@ from gear import FRAME, STEEL, PAD, DARK, RUBBER, WOOD, BAND, STRAP, BLUE
 (MUSCLE := 'g h.9 lb.75 q.6 ub.45 tp.4 fa.4')
 FT = dict(fw=.078, fo=8, gw=.150)
 TOP = dict(drop=.004, lean=0)
-def pull(name, m, lean=55, y=.225, base={}, top=TOP, sec=4.2, prop='bar-heavy', **kw):
+def pull(name, m, lean=62, y=.225, base={}, top=TOP, sec=4.2, prop='bar-heavy', **kw):
     ex(name, m, [dict(drop=.21, lean=lean, nod=-6), top], sec, (.05, .44, .52, .93), {**FT, **base}, prop=prop, arm='hang', load=kw.pop('load', .7), fit={0: ('hands', y)}, camera=(1, .22, .85), **kw)
-pull('Barbell Deadlift', MUSCLE); pull('Barbell Rack Pull', 'lb g.9 h.7 tp.6 ub.5 fa.5', 36, .50, gear=lambda g: [g.box([s * .52, .215, g.bars[0][2]], [.10, .43, .30], WOOD) for s in (-1, 1)])
-pull('Snatch-Grip Deadlift', 'g h.9 ub.8 lb.75 tp.6 q.5', 62, .225, dict(gw=.245))
+pull('Barbell Deadlift', MUSCLE); pull('Barbell Rack Pull', 'lb g.9 h.7 tp.6 ub.5 fa.5', 48, .50, gear=lambda g: [g.box([s * .52, .215, g.bars[0][2]], [.10, .43, .30], WOOD) for s in (-1, 1)])
+pull('Snatch-Grip Deadlift', 'g h.9 ub.8 lb.75 tp.6 q.5', 66, .225, dict(gw=.245))
 def stand_on(h): return lambda g: g.box([0, h * g.S / 2, g.at('ankleR')[2] + .05], [.62, h * g.S, .40], RUBBER, .01)
-pull('Deficit Deadlift', MUSCLE, 60, .225, dict(fy=.07), dict(drop=.004 - .07 / 1.82, lean=0), gear=stand_on(.07))
+pull('Deficit Deadlift', MUSCLE, 66, .225, dict(fy=.07), dict(drop=.004 - .07 / 1.82, lean=0), gear=stand_on(.07))
 SUMO = dict(fw=.235, fo=40, kn=(.95, 0, 1), gw=.095)
 pull('Sumo Deadlift', 'g ad.9 q.8 h.6 lb.55 fa.4', 40, .225, SUMO)
 def rdl(name, m, lean=66, drop=.055, base={}, top=TOP, sec=4.0, prop='bar-heavy', low={}, times=LOWER, **kw):
@@ -23,7 +23,7 @@ D = dict(u=(.10, -1, .05), el=(.4, 0, -1), eb=5, tw=168); DEND = dict(u=(-.02, -
 def dumb(name, m, *a, prop='dumbbell', base={}, top={}, low={}, **kw): rdl(name, m, *a, prop=prop, held='LR', base={**D, **base}, arm='fk', load=.3, top={**TOP, 'u': (.10, -1, .22), **top}, low=low, **kw)
 dumb('Dumbbell Stiff Leg Deadlift', HM, 80, .014); dumb('Deficit Dumbbell Romanian Deadlift', HM, 80, .055 - .1 / 1.82, base=dict(fy=.10), top=dict(drop=.004 - .1 / 1.82), gear=stand_on(.10))
 dumb('Kettlebell Romanian Deadlift', HM, 66, .055, prop='kettlebell', base=dict(eb=5))
-ex('Dumbbell Deadlift', MUSCLE, [dict(drop=.20, lean=50, nod=-6), TOP], 4.0, REP, {**FT, 'u': (.12, -1, .06), 'el': (.4, 0, -1), 'eb': 5, 'tw': 95}, prop='dumbbell', held='LR', load=.35)
+ex('Dumbbell Deadlift', MUSCLE, [dict(drop=.155, lean=60, nod=-6), TOP], 4.0, REP, {**FT, 'u': (.12, -1, .06), 'el': (.4, 0, -1), 'eb': 5, 'tw': 95}, prop='dumbbell', held='LR', load=.35)
 ex('Bodyweight Deadlift', HM, [{**TOP, **LOOSE}, dict(drop=.06, lean=66, u=(.10, -1, .1), eb=8, tw=100)], 3.8, LOWER, FT)
 ex('Dumbbell Cross Body Romanian Deadlift', HM + ' ob.4', [{**TOP, 'u': (.12, -1, .1)}, dict(drop=.055, lean=66, twist=-16, uL=(-.42, -1, .05))], 4.0, LOWER, {**FT, 'el': (.4, 0, -1), 'eb': 5, 'tw': 150}, prop='dumbbell', held='L', load=.2)
 KICK = dict(fzL=-.22, fpL=42, fwL=.055, fwR=.055, knL=(.1, -.2, 1))
