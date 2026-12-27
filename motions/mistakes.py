@@ -172,7 +172,7 @@ def of(e):
         if has('hip-thrust', 'glute-bridge', 'frog-pump', 'slider-leg-curl', 'stability-ball'): return [half('Hips stop too low', 'hips', .5, 'side'), M('arch', 'Lower back arches', 'back', 'side', add(1, 0, bend=-20, nod=26)), TEMPO]
         if has('pull-through', 'good-morning', 'romanian', 'stiff', 'hinge', 'hamstring-sweeps', 'single-leg'):
             return [BACK, M('squat', 'Squatting instead of hinging', 'knees', 'side', low(lean=-20, drop=.065)), OVER]
-        return [BACK, M('squat', 'Hips start too low', 'hips', 'side', low(lean=-14, drop=.055) if i != 'sumo-deadlift' else low(lean=-9.5, drop=.035), dict(refit=True)), OVER]
+        return [BACK, M('squat', 'Hips start too low', 'hips', 'side', low(lean=-14, drop=.055) if i != 'sumo-deadlift' else low(lean=-9.5), dict(refit=True)), OVER]
     if set_ == 'e_glutes':
         if has('shrug'): return shrugs()
         if i == 'eccentric-calf-lowers': return [half('Heels sink only half of the way', 'feet', .45, 'side'), M('soft', 'Body rocks forward', 'torso', 'side', add(1, 0, lean=18)), TEMPO]
