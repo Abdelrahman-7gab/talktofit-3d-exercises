@@ -172,7 +172,7 @@ def of(e):
         if has('hip-thrust', 'glute-bridge', 'frog-pump', 'slider-leg-curl', 'stability-ball'): return [half('Hips stop too low', 'hips', .5, 'side'), M('arch', 'Lower back arches', 'back', 'side', add(1, 0, bend=-20, nod=26)), TEMPO]
         if has('pull-through', 'good-morning', 'romanian', 'stiff', 'hinge', 'hamstring-sweeps', 'single-leg'):
             return [BACK, M('squat', 'Squatting instead of hinging', 'knees', 'side', low(lean=-20, drop=.065)), OVER]
-        return [BACK, M('squat', 'Hips start too low', 'hips', 'side', low(lean=-14, drop=.055), dict(refit=True)), OVER]
+        return [BACK, M('squat', 'Hips start too low', 'hips', 'side', low(lean=-14, drop=.055) if i != 'sumo-deadlift' else low(lean=-9.5, drop=.035), dict(refit=True)), OVER]
     if set_ == 'e_glutes':
         if has('shrug'): return shrugs()
         if i == 'eccentric-calf-lowers': return [half('Heels sink only half of the way', 'feet', .45, 'side'), M('soft', 'Body rocks forward', 'torso', 'side', add(1, 0, lean=18)), TEMPO]
@@ -213,7 +213,7 @@ def of(e):
     if set_ == 'j_arms': return curls(e, has)
     if set_ == 'k_rows':
         if has('face-pull'): return [M('low', 'Elbows drop', 'elbows', 'home', put(.9, .2, el=(.5, -1, -.4)), add(1, 0, h=(0, -.14, 0))), M('swing', 'Leaning back to pull', 'back', 'side', add(1, 0, lean=-17)), shrug()]
-        if has('seated', 'bench-mid', 'supinating', 'high-row-bench', 'underhand-grip-row') or legs == 'on' or arm == 'on': return [M('swing', 'Leaning far back', 'back', 'side', add(1, 0, lean=-22, bend=-4)) if arm != 'on' and legs != 'on' and 'supported' not in i else half('Elbows stop too early', 'elbows', .5), slouch(26, .9) if 'supported' not in i else neck(28, .4), shrug()]
+        if has('seated', 'bench-mid', 'supinating', 'high-row-bench', 'underhand-grip-row') or legs == 'on' or arm == 'on': return [M('swing', 'Leaning far back', 'back', 'side', add(1, 0, lean=-22, bend=-4)) if arm != 'on' and legs != 'on' and 'supported' not in i else half('Elbows stop too early', 'elbows', .5), slouch(26 if i != 'machine-underhand-row' else 22, .9) if 'supported' not in i else neck(28, .4), shrug()]
         if has('renegade'): return [sag(), M('twist', 'Hips turn with the row', 'hips', 'home', each(lambda k, x: k.update(pturn=num(k['pturn']) + 16 * x))), half('Elbows stop too early', 'elbows', .5)]
         if has('inverted', 'towel-doorframe'): return [M('sag', 'Hips sag', 'hips', 'side', add(1, 1, bend=8, hf=13)), half('Chest stays far from the ' + ('door' if has('door') else 'bar'), 'chest', .5, 'side'), neck(28, .4)]
         if has('seal', 'chest-supported', 'elbows-in', 'lying'): return [half('Elbows stop too early', 'elbows', .5), M('neck', 'Head is thrown back', 'neck', 'side', add(1, .3, nod=-32)), shrug()]
