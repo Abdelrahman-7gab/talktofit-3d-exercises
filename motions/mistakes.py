@@ -164,7 +164,7 @@ def of(e):
         if has('extension'): return [half('Knees do not straighten', 'knees', .6), M('lift', 'Back leaves the pad', 'back', 'side', add(1, 0, lean=15, bend=8)), TEMPO]
         if has('nordic'): return [M('hips', 'Hips bend', 'hips', 'side', add(1, .2, lean=26, hf=34)), half('Stopping too early', 'knees', .5, 'side')]
         LIFT = M('lift', 'Hips lift to help', 'hips', 'side', add(1, 0, lean=11, bend=-21, hip=(0, .035, 0)))
-        if i == 'seated-leg-curl': LIFT = M('lean', 'Body leans forward to help', 'torso', 'side', add(1, 0, lean=16, bend=10))
+        if i in ('seated-leg-curl', 'seated-single-leg-curl'): LIFT = M('lean', 'Body leans forward to help', 'torso', 'side', add(1, 0, lean=16, bend=10))
         if i == 'hamstring-curl': LIFT = M('lean', 'Body tips forward to help', 'torso', 'side', add(1, 0, lean=20, bend=6))
         if has('towel'): return [M('drop', 'Hips drop', 'hips', 'side', put(1, .5, lean=-90, bend=0)), half('Feet stay too far out', 'knees', .5, 'side')]
         return [half('Only half of the way', 'knees', .55, 'side'), LIFT, TEMPO]

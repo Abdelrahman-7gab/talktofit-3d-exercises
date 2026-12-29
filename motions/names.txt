@@ -435,6 +435,7 @@ Machine Preacher Curl
 Machine Pulldown
 Machine Seated Cable Row
 Machine Seated Calf Raise
+Machine Single Leg Extension
 Machine Tricep Extension
 Machine Underhand Row
 Man Maker
@@ -504,6 +505,7 @@ Seated Lateral Neck Flexion Hold
 Seated Leg Curl
 Seated Pelvic Tilt Anterior Posterior
 Seated Shoulder Rolls Scapular Retraction
+Seated Single Leg Curl
 Seated Thoracic Extension Chest Opener
 Seated Wrist Extensor Stretch
 Seated Wrist Flexor Stretch

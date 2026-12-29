@@ -3661,8 +3661,72 @@
   "set": "c_legs"
  },
  {
+  "id": "machine-single-leg-extension",
+  "name": "Machine Single Leg Extension",
+  "muscles": [
+   {
+    "name": "Quads",
+    "share": 1.0
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Knees do not straighten",
+    "region": "knees"
+   },
+   {
+    "id": "lift",
+    "label": "Back leaves the pad",
+    "region": "back"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "c_legs"
+ },
+ {
   "id": "seated-leg-curl",
   "name": "Seated Leg Curl",
+  "muscles": [
+   {
+    "name": "Hamstrings",
+    "share": 1.0
+   },
+   {
+    "name": "Calves",
+    "share": 0.3
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "half",
+    "label": "Only half of the way",
+    "region": "knees"
+   },
+   {
+    "id": "lean",
+    "label": "Body leans forward to help",
+    "region": "torso"
+   },
+   {
+    "id": "tempo",
+    "label": "Rushing the reps",
+    "region": "torso"
+   }
+  ],
+  "frames": 102,
+  "fps": 30,
+  "set": "c_legs"
+ },
+ {
+  "id": "seated-single-leg-curl",
+  "name": "Seated Single Leg Curl",
   "muscles": [
    {
     "name": "Hamstrings",

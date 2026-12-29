@@ -21,7 +21,7 @@ class PlaybackTest {
 
     private fun playEverything(sex: ExerciseSex) {
         val exercises = library.exercises()
-        assertEquals(682, exercises.size)
+        assertEquals(684, exercises.size)
         // GitHub only tries every 20th exercise, which is a lot faster.
         val step = if (System.getenv("CI") == null) 1 else 20
         val problems = exercises.filterIndexed { i, _ -> i % step == 0 }.parallelStream().map { exercise ->

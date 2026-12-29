@@ -90,9 +90,11 @@ def extension(plates):
     return g_
 SEAT = {'hip': (0, .58, -.2), 'lean': -14, 'hf': 86, 'ha': 7, **SIDEGRIP}
 for n, p in (('Machine Leg Extension', False), ('Machine Plate Loaded Leg Extension', True)): ex(n, 'q', [dict(kb=92, ap=-5), dict(kb=8, ap=-12)], 3.4, None, SEAT, root='fix', leg='fk', lf='w', rig='grip', gear=extension(p), camera=(1, .22, .8))
+ex('Machine Single Leg Extension', 'q', [dict(kbR=92, apR=-5), dict(kbR=8, apR=-12)], 3.4, None, {**SEAT, 'kbL': 92, 'apL': -5}, root='fix', leg='fk', lf='w', rig='grip', gear=extension(False), camera=(1, .22, .8))
 def seated_curl(g):
     chair(g); r = g.roller(.86, -.085); ax = g.at('kneeR') * V(0, 1, 1); g.lever(ax, r, .27); g.roller(.80, .10, bone='thigh'); g.tower(g.at('hips')[2] - .52, .5, height=1.4); g.handles()
 ex('Seated Leg Curl', 'h ca.3', [dict(kb=8, ap=-10), dict(kb=108, ap=-5)], 3.4, None, {**SEAT, 'hf': 84}, root='fix', leg='fk', lf='w', rig='grip', gear=seated_curl, camera=(1, .22, .8))
+ex('Seated Single Leg Curl', 'h ca.3', [dict(kbR=8, apR=-10), dict(kbR=108, apR=-5)], 3.4, None, {**SEAT, 'hf': 84, 'kbL': 8, 'apL': -10}, root='fix', leg='fk', lf='w', rig='grip', gear=seated_curl, camera=(1, .22, .8))
 PRONE = dict(lean=90, hip=(0, 0, 0), floor=.60, hf=2, ha=4, u=(.35, .30, .9), el=(1, -.2, 0), eb=70, tw=90, nod=-14)
 def prone_bench(g, length=1.35): c = g.pad(('pelvis', 'chest', 'thigh'), UP_, (.42, length, .08), centre=(g.at('hips') * .62 + g.at('neck') * .38)); g.feet(c, c[2] - length * .36, c[2] + length * .36, .6); return c
 def lying_curl(g): prone_bench(g); r = g.roller(.88, -.085); ax = g.at('kneeR') * V(0, 1, 1); g.lever(ax, r, .27); g.handles()

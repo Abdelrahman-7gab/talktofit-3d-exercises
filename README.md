@@ -4,7 +4,7 @@
 
 # TalktoFit 3D Exercises
 
-682 exercises in 3D, on a male and a female body, with players for the web, iPhone and Android.
+684 exercises in 3D, on a male and a female body, with players for the web, iPhone and Android.
 
 **[Try it in your browser](https://cihataykas.github.io/talktofit-3d-exercises/)**
 
@@ -20,7 +20,7 @@ Turn the body, slow it down, look at one muscle, or switch between the correct f
 
 Every movement is [written as code](motions), without videos or motion capture. [PROVENANCE.md](PROVENANCE.md) says where each part comes from. Made for [TalktoFit](https://talktofit.app), a workout app for iPhone.
 
-**Türkçe:** Erkek ve kadın modelde 682 egzersiz, web, iPhone ve Android oynatıcılarıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.
+**Türkçe:** Erkek ve kadın modelde 684 egzersiz, web, iPhone ve Android oynatıcılarıyla. Modeli döndürebilir, yavaşlatabilir, tek bir kası gösterebilir, doğru form ile sık yapılan hata arasında geçebilirsin. Video yoktur, her hareket canlı çizilir.
 
 ## Run it
 

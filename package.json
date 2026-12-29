@@ -2,7 +2,7 @@
   "name": "talktofit-3d-exercises",
   "private": true,
   "license": "MIT",
-  "description": "682 exercises in 3D, with players for the web, iPhone and Android.",
+  "description": "684 exercises in 3D, with players for the web, iPhone and Android.",
   "type": "module",
   "engines": {
     "node": ">=22"

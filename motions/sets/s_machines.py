@@ -32,11 +32,11 @@ def pads(P, *who):
         def at(sw, p): d = f(sw, p) if f else {}; M = P.group(s['group'], **d)[:, :3]; return (*P.face(s, look, **d), M @ s['axes'][0], M @ s['axes'][1], s['half'][0], s['half'][1])
         return at
     return [(names, one_(s, V(*look), f)) for names, s, look, f in who]
-def shin_drive(P, g_, key, roller, off):
-    """Moves the arm of a leg machine so that its roller stays against the shins. off: from the line of the shin to the middle of the roller, + in front."""
+def shin_drive(P, g_, key, roller, off, sides='LR'):
+    """Moves the arm of a leg machine so that its roller stays against the shins. off: from the line of the shin to the middle of the roller, + in front. sides: the legs it follows."""
     s = P.spot(roller); T = np.linspace(0, 1, 49); R = np.array([P.point(s['mid'], s['group'], **{key: t}) for t in T])
     def at(i):
-        k = (g_.at('kneeL', i) + g_.at('kneeR', i)) / 2; d = unit(((g_.at('ankleL', i) + g_.at('ankleR', i)) / 2 - k) * V(0, 1, 1)); front = V(0, d[2], -d[1]); q = (R - k) @ front; o = np.argsort(q); return float(np.interp(off, q[o], T[o]))
+        k = sum(g_.at('knee' + w, i) for w in sides) / len(sides); d = unit((sum(g_.at('ankle' + w, i) for w in sides) / len(sides) - k) * V(0, 1, 1)); front = V(0, d[2], -d[1]); q = (R - k) @ front; o = np.argsort(q); return float(np.interp(off, q[o], T[o]))
     return at
 
 # --- 45 degree leg press: the back lies still, the plate comes down to the feet
@@ -95,11 +95,22 @@ def extension():
     fit('Machine Leg Extension', [dict(kb=80, ap=-5), dict(kb=12, ap=-12)], dict(hip=(0, .72, -.05), lean=-34, bend=4, hf=99, ha=3, nod=14, el=(.6, -.3, -1)), root='sit', press=.022, own=lambda S: {'sh': (0, -.35 * (1 - S), 0), 'hf': 99 + 80 * (1 - S)}, sit=pads(P, (('chest', 'pelvis'), back, (0, 0, 1), None), (('pelvis', 'thigh'), seat, UP, None)), leg='fk', lf='w', arm='on', hold=lambda k, sw, p: P.grab(hs[0 if k == 'L' else 1], (0, 0, 1)),
         gear=lambda g: g.place(P, move=shin_drive(P, g, 'move', '^shin roller', .120)), camera=(1, .22, .8))
 extension()
+def extension_single():
+    """One leg works, the other stays in the start pose; the roller follows the working shin."""
+    P = centred('leg-extension', .255); seat, back, hs = P.spot('^seat'), P.spot('^back'), P.spots('^frame', 'grips')
+    fit('Machine Single Leg Extension', [dict(kbR=80, apR=-5), dict(kbR=12, apR=-12)], dict(hip=(0, .72, -.05), lean=-34, bend=4, hf=99, ha=3, kbL=80, apL=-5, nod=14, el=(.6, -.3, -1)), root='sit', press=.022, own=lambda S: {'sh': (0, -.35 * (1 - S), 0), 'hf': 99 + 80 * (1 - S)}, sit=pads(P, (('chest', 'pelvis'), back, (0, 0, 1), None), (('pelvis', 'thigh'), seat, UP, None)), leg='fk', lf='w', arm='on', hold=lambda k, sw, p: P.grab(hs[0 if k == 'L' else 1], (0, 0, 1)),
+        gear=lambda g: g.place(P, move=shin_drive(P, g, 'move', '^shin roller', .120, 'R')), camera=(1, .22, .8))
+extension_single()
 def seated_curl():
     P = centred('seated-leg-curl', .265); seat, back, hs = P.spot('^seat'), P.spot('^back'), P.spots('^thigh pad', 'grips', .004)
     fit('Seated Leg Curl', [dict(kb=10, ap=-10), dict(kb=104, ap=-6)], dict(hip=(0, .66, -.2), lean=-34, bend=4, hf=99, ha=3, nod=14, el=(.8, -.8, -.3)), root='sit', press=.022, sit=pads(P, (('chest', 'pelvis'), back, (0, 0, 1), None), (('pelvis', 'thigh'), seat, UP, None)), leg='fk', lf='w', arm='on', hold=lambda k, sw, p: P.grab(hs[0 if k == 'L' else -1], (0, 1, 0)),
         gear=lambda g: g.place(P, move=shin_drive(P, g, 'move', '^ankle roller', -.135)), camera=(1, .22, .8))
 seated_curl()
+def seated_single_curl():
+    P = centred('seated-leg-curl', .265); seat, back, hs = P.spot('^seat'), P.spot('^back'), P.spots('^thigh pad', 'grips', .004)
+    fit('Seated Single Leg Curl', [dict(kbR=10, apR=-10), dict(kbR=104, apR=-6)], dict(hip=(0, .66, -.2), lean=-34, bend=4, hf=99, ha=3, nod=14, el=(.8, -.8, -.3), kbL=10, apL=-10), root='sit', press=.022, sit=pads(P, (('chest', 'pelvis'), back, (0, 0, 1), None), (('pelvis', 'thigh'), seat, UP, None)), leg='fk', lf='w', arm='on', hold=lambda k, sw, p: P.grab(hs[0 if k == 'L' else -1], (0, 1, 0)),
+        gear=lambda g: g.place(P, move=shin_drive(P, g, 'move', '^ankle roller', -.135, 'R')), camera=(1, .22, .8))
+seated_single_curl()
 def lying_curl():
     P = centred('lying-leg-curl', .222, 180); hip = max(P.spots('^bench', least=.1), key=lambda s: s['mid'][2]); chest = min(P.spots('^bench', least=.1), key=lambda s: s['mid'][2]); hs = P.spots('^frame', 'grips')
     fit('Lying Leg Curl', [dict(kb=6), dict(kb=104)], dict(hip=(0, .72, -.1), lean=80, bend=21, hf=13, ha=4, nod=-30, el=(1, .3, .3)), root='sit', press=.022, sit=pads(P, (('pelvis',), hip, UP, None)) + [('kneeR', lambda sw, p: V(0, 0, -.403 - .03), (0, 0, 1))], leg='fk', arm='on', hold=lambda k, sw, p: P.grab(hs[0 if k == 'L' else 1], (0, 0, 1)),
