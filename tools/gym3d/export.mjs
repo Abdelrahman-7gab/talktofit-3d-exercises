@@ -9,13 +9,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import { gym3d } from './load.mjs'
-import { PIECES, COLORS } from './pieces.mjs'
+import { PIECES, COLORS, EDITS } from './pieces.mjs'
 
 const STEPS = 24
 const out = new URL('../../data/equipment/', import.meta.url).pathname
 const places_ = new URL('../../motions/gym/', import.meta.url).pathname
 for (const f of [out, places_]) mkdirSync(f, { recursive: true })
-const g = await gym3d()
+const g = await gym3d(EDITS)
 const { ASSETS } = await g.load('/src/assets/index.js')
 const plates = await g.load('/src/assets/_shared/plate-loading.js')
 const byId = Object.fromEntries((Array.isArray(ASSETS) ? ASSETS : Object.values(ASSETS)).map((a) => [a.id ?? a.meta?.id, a]))

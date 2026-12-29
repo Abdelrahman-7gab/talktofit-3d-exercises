@@ -6,6 +6,22 @@ export const COLORS = {
   plate: 0x2b3036, insert: STEEL, numbers: 0xc9d0d4, heads: 0x24282c, inserts: STEEL, body: 0x3a4048, housing: 0x3a4048, mesh: 0x596167, screen: 0x1b2024, placard: 0x4a5259, belt: BLACK, skirt: DARK, fan: STEEL, cage: DARK,
   crank: STEEL, pedal: BLACK, peg: STEEL, cover: 0x3a4048, step: 0x4a5259, tread: BLACK, console: DARK, keys: 0x8d969b, estop: 0xc2553f, signal: 0xc2553f, led: 0x6fa8c9, wood: 0xc9a67b, selector: 0xc2553f, liner: BLACK, latch: STEEL,
 }
+/** Changes to the source of a piece, for what no setting reaches: { piece: [[from, to], ...] } */
+export const EDITS = {
+  // The plate horns were on a bar behind the neck, and the plates went through the arms. Now each horn is on a bracket that hangs down
+  // from the end of the side rail of the sled, level with the shoulder and head pads, so the plates run behind the arms, next to the rails.
+  'hack-squat': [
+    ['horn = { u: - 0.065, n: 0.16,', 'horn = { u: 0.10, n: - 0.05,'],
+    ["sb.add( 'frame', boxAt( x, HN.u, ( SD.n1 + HN.n - HN.barR * 0.5 ) / 2, 0.044, 0.05, HN.n - HN.barR * 0.5 - SD.n1, 0.0015 ) );", `{
+      const r = 0.04, face = D.shaft.x + SD.w / 2, gap = 0.022, thick = HN.collarX - face - gap;
+      const sh = new THREE.Shape(); sh.moveTo( HN.u + r, SD.n1 - 0.008 ); sh.lineTo( HN.u - r, SD.n1 - 0.008 ); sh.lineTo( HN.u - r, HN.n ); sh.absarc( HN.u, HN.n, r, Math.PI, 2 * Math.PI, false ); sh.closePath();
+      const g = G.createPlateGeometry( sh, { thickness: thick, bevel: 0.0015, bevelSegments: 2, curveSegments: 20 } );
+      sb.add( 'frame', g.applyMatrix4( new THREE.Matrix4().makeBasis( Y, Z, X ) ).translate( s * ( HN.collarX - thick / 2 ), 0, 0 ) );
+      sb.add( 'frame', boxAt( s * ( face + gap / 2 ), HN.u, sideNc, gap + 0.004, 2 * r - 0.01, SD.h - 0.02, 0.001 ) ); // clear of the bolts on the rail bed below
+    }`],
+    ["sb.add( 'frame', cylY( HN.barR, 2 * HN.collarX, { seg: 40, chamfer: 0.0015 } ), alongAxis( V( - HN.collarX, HN.u, HN.n ), X, Y ) );", ''],
+  ],
+}
 export const PIECES = {
   'lat-pulldown': { move: { 'seat pad': [0, -.05, 0] }, sweep: { pull: ['setPull', 0, 1] } },
   'cable-column': { scale: 0.86, set: { setSelectedPlate: 9 }, sweep: { pull: ['setPull', 0, 1], height: ['setCarriageHeight', 1, 15], yaw: ['setPullDirection', -90, 90] } },
