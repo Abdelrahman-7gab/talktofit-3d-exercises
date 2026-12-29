@@ -81,8 +81,6 @@ rdl('Lever Romanian Deadlift Plate Loaded', HM, prop=None, rig='grip', gear=leve
 # --- bridges
 def on_hips(g, w=.40): g.rod(lambda i: g.bars[i] - V(w / 2, 0, 0), lambda i: g.bars[i] + V(w / 2, 0, 0), .045, PAD)
 FLOORB = {**BRIDGE}; HB = dict(bar=(0, 0), gw=.17, th=(-1, 0, 0), el=(1, -.4, -.3))
-def down_(t, **m): return up_(t, u=(.30, -.123 + .0012 * t, 1), **m)       # with the palms flat on the floor
-PALMS = dict(el=(1, 0, -.1), eb=8, tw=80)
 def bridge(name, m, base={}, t=27, lo=-4.8, sec=3.2, mat=True, gear=None, keys=None, **kw):
     if 'arm' not in kw: base, kw = {**PALMS, **base}, {'rig': 'palm-flat', **kw}
     ex(name, m, keys or [down_(lo), down_(t)], sec, REP, {**FLOORB, **base}, gear=lambda g: (g.mat(-1.45, .15) if mat else 0, gear(g) if gear else 0), **{**ONBACK, **kw})
@@ -124,7 +122,7 @@ def thrust_machine(g):
     g.slab([0, .085 * g.S * 0 + .06, g.at('ankleR')[2] + .06], UP_, (.72, .42, .05), FRAME, .008)
 thrust('Machine Hip Thrust', GM, {**LAPD, 'fy': .06, 'h': (.245, .20, .05)}, gear=thrust_machine, **ID)
 def one_slider(g): g.mat(-1.5, -.45); k = 'R'; g.move(0, .20, .20, DARK, lambda i: g.sole(k, i, -.004, -.03) * V(1, 0, 1), lambda i: g.sole(k, i, -.004, -.03) * V(1, 0, 1) + V(0, .014, 0))
-ex('Single-Leg Slider Leg Curl', 'h g.7 ca.3 lb.3', [{**up_(8), 'fzR': .27, 'fpR': -28, 'hf': 118, 'kb': 40}, {**up_(27), 'fzR': 0, 'fpR': 0, 'hf': 112, 'kb': 84}], 4.0, None, {**BRIDGE, 'fy': .012, 'fwR': .03}, gear=one_slider, **ONBACK, **SLB)
+ex('Single-Leg Slider Leg Curl', 'h g.7 ca.3 lb.3', [{**down_(8), 'fzR': .27, 'fpR': -28, 'hf': 118, 'kb': 40}, {**down_(27), 'fzR': 0, 'fpR': 0, 'hf': 112, 'kb': 84}], 4.0, None, {**BRIDGE, **PALMS, 'fy': .012, 'fwR': .03}, rig='palm-flat', gear=one_slider, **ONBACK, **SLB)
 BALL = .28
 def swiss(g): a = lambda i: (g.at('ankleL', i) + g.at('ankleR', i)) / 2; g.mat(-1.5, -.5); g.move(2, 2 * BALL, 2 * BALL, BLUE, lambda i: V(0, 0, a(i)[2] + .01), lambda i: V(0, 2 * BALL, a(i)[2] + .01))
-ex('Stability Ball Leg Curl', 'h g.8 ca.4 co.4', [{**up_(20), 'fz': .21, 'fp': -52}, {**up_(35), 'fz': -.06, 'fp': -8, 'nod': 33}], 3.8, None, {**BRIDGE, 'fy': 2 * BALL - .01, 'fw': .05}, gear=swiss, **ONBACK)
+ex('Stability Ball Leg Curl', 'h g.8 ca.4 co.4', [{**down_(20), 'fz': .21, 'fp': -52}, {**down_(35), 'fz': -.06, 'fp': -8, 'nod': 33}], 3.8, None, {**BRIDGE, **PALMS, 'fy': 2 * BALL - .01, 'fw': .05}, rig='palm-flat', gear=swiss, **ONBACK)

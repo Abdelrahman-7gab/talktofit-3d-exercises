@@ -3,7 +3,7 @@ from lib import *
 import numpy as np
 from sets.a_squat import UP_, SIDES_
 from sets.g_push import plank
-from sets.m_core import elbows_on, fore, L_, FL, FEET, UPARM
+from sets.m_core import elbows_on, fore, L_, FL, FEET, UPARM, PALMS as BESIDE
 from gear import FRAME, STEEL, PAD, DARK, RUBBER, WOOD, BAND, STRAP, BLUE
 YEL = 0xE0B23C; AY = 2.55; BODYL = 1.38; OV, UN = (-1, 0, 0), (1, 0, 0)
 def frame(g, z, y=AY, wide=.95):
@@ -92,9 +92,9 @@ ex('Suspension Body Saw', 'co fd.6 la.4 g.3', [bs(-8), bs(30)], 3.4, REP, {'kb':
 def shoulder_press(): return [dict(lean=140, pin=(0, .50, .0), hf=87, nod=-20), dict(lean=138, pin=(0, .29, .05), hf=66, nod=-30)]
 hands_floor('Suspension Inverted Shoulder Press', 'fd sd.7 tr.8 co.5 tp.4', shoulder_press(), 3.2, (.05, .46, .52, .93), dict(h=(.25, 0, .05), ap=30))
 # on the back, heels in the loops
-SUP = dict(root='pin', at='back', axes=(0, 1, 1), leg='fk', lf='w', camera=(1, .2, .5), gear=lambda g: (straps(None, '', 'LR')(g), g.mat(-1.5, -.2))); LY = {'pin': (0, .042, -1.03), 'u': (.34, -.015, 1), 'el': (1, 0, -.1), 'eb': 10, 'tw': 175, 'ha': 2}
-ex('Suspension Hamstring Curl', 'h g.7 ca.4 co.4', [dict(lean=-101, hf=86, kb=4, ap=-6, nod=14), dict(nod=38, lean=-124, hf=150, kb=106, ap=-6, bend=6)], 3.2, REP, LY, **SUP); ex('Suspension Hip Press', 'g h.9 co.4', [dict(lean=-90, hf=140, kb=86, ap=-6, nod=3), dict(nod=36, lean=-122, hf=140, kb=84, ap=-6, bend=5)], 3.0, REP, LY, **SUP)
-ex('Suspension Hamstring Stretch', 'h ca.5', [dict(hfL=140, kbL=6), dict(hfL=156, kbL=4)], 5.0, HOLD, {'hip': (0, 0, -.6), 'lean': -90, 'nod': 4, 'hfR': 91, 'kbR': 5, 'haL': 2, 'ap': -4, 'u': (.34, -1, -.02), 'el': (1, 0, -.2), 'eb': 10, 'tw': 175}, root='rest', on=('pelvis', 'chest'), af='c', leg='fk', lf='w', gear=lambda g: (straps(None, '', 'L')(g), g.mat(-1.5, .4)), camera=(1, .2, .5))
+SUP = dict(rig='palm-flat', root='pin', at='back', axes=(0, 1, 1), leg='fk', lf='w', camera=(1, .2, .5), gear=lambda g: (straps(None, '', 'LR')(g), g.mat(-1.5, -.2))); LY = {**PALMS, 'pin': (0, .042, -1.03), 'ha': 2}
+ex('Suspension Hamstring Curl', 'h g.7 ca.4 co.4', [{**down_(11), 'hf': 86, 'kb': 4, 'ap': -6, 'nod': 14, 'bend': 0}, {**down_(34), 'hf': 150, 'kb': 106, 'ap': -6, 'nod': 38, 'bend': 6}], 3.2, REP, LY, **SUP); ex('Suspension Hip Press', 'g h.9 co.4', [{**down_(-4.8), 'hf': 136, 'kb': 86, 'ap': -6}, {**down_(32), 'hf': 140, 'kb': 84, 'ap': -6, 'nod': 36, 'bend': 5}], 3.0, REP, LY, **SUP)
+ex('Suspension Hamstring Stretch', 'h ca.5', [dict(hfL=140, kbL=6), dict(hfL=156, kbL=4)], 5.0, HOLD, {**BESIDE, 'hip': (0, 0, -.6), 'lean': -88.5, 'nod': 4, 'hfR': 91, 'kbR': 5, 'haL': 2, 'ap': -4}, rig='palm-flat', root='rest', on=('pelvis', 'chest'), af='c', leg='fk', lf='w', gear=lambda g: (straps(None, '', 'L')(g), g.mat(-1.5, .4)), camera=(1, .2, .5))
 # one foot in the loop behind
 RL = dict(legL='fk', lf='w', stand='R', root='high', rig='palm', camera=(1, .2, .6), gear=straps(None, '', 'L')); RB = {**OF, 'fzR': .22, 'uL': (.2, -1, .1), 'uR': (.2, -1, .1), 'el': (.3, 0, -1), 'eb': 20}
 RUNA = dict(uR=(.15, -.9, -.35), ebR=70, uL=(.12, -.7, .75), ebL=80)

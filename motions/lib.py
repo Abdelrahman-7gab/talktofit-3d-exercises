@@ -66,6 +66,8 @@ HOLD = [(0, 0), (.5, 1), (1, 0)]
 BRIDGE = dict(u=(.34, -.015, 1), el=(1, 0, -.1), eb=10, tw=175, pin=(0, .042, -1.03), fw=.062, fo=5, kn=(.06, 1, 0))
 ONBACK = dict(root='pin', at='back', axes=(0, 1, 1), camera=(1, .22, .5))
 def up_(t, **m): return dict(lean=-90 - t, bend=.22 * t, nod=5 + .6 * t, **m)
+def down_(t, **m): return up_(t, u=(.30, -.123 + .0012 * t, 1), **m)       # with the palms flat on the floor
+PALMS = dict(el=(1, 0, -.1), eb=8, tw=80)
 # on hands and knees
 QUAD = dict(lean=90, hf=90, kb=90, ap=62, ha=1, h=(.185, 0, .50), el=(.5, 0, -1), hy=0, pin=(0, .056, 0), nod=-10)
 FOURS = dict(root='pin', at='kneeR', axes=(0, 1, 1), leg='fk', arm='flat', camera=(1, .25, .45))

@@ -69,7 +69,7 @@ ex('Reverse Hack Squat', 'g q.9 h.5', [hr_(0), {**hr_(.42), 'hip': (0, .54, -.14
 ALL[-1]['spec']['keys'][1]['lean'] = 24
 def pendulum(g): hack(g); p = V(0, 2.0, -.95); [g.lever(p, lambda i: g.W[i]['waist'] + V(0, .2, -.25), s * .33) for s in (-1, 1)]; [g.beam([s * .33, 0, -1.0], [s * .33, 2.0, -.95], .06) for s in (-1, 1)]
 ex('Pendulum Squat / V-Squat', 'q g.75 ad.35', [dict(hip=(0, .965, -.10), lean=-18), dict(hip=(0, .50, -.10), lean=-30)], 4.0, LOWER, {'fw': .085, 'fo': 14, 'fz': .28, 'fp': -14, 'fy': .10, 'kn': (.3, .3, 1), 'u': (.30, .10, .55), 'el': (.8, -.8, .2), 'eb': 108, 'tw': 90, 'nod': 6}, root='fix', rig='grip', af='c', gear=lie(pendulum, 24), camera=(1, .22, .7))
-SIS = [dict(hip=(0, .965, -.005), lean=-2, fp=8), dict(hip=(0, .665, -.04), lean=-40, fp=58, nod=10)]
+SIS = [dict(hip=(0, .965, -.005), lean=-2, fp=8), dict(hip=(0, .665, .125), lean=-35, fp=58, nod=10)]
 ex('Sissy Squat', 'q hf.4 co.35', SIS, 3.8, LOWER, {**CHEST, 'fw': .055, 'fo': 4, 'kn': (.08, 0, 1)}, root='fix', af='c')
 def sissy(g):
     r = g.limb('R', .72, -.06, 0); g.tube(V(-.22, *r[1:]) - V(0, 0, .035), V(.22, *r[1:]) - V(0, 0, .035), .045, PAD); g.beam([0, 0, r[2] - .10], [0, r[1], r[2] - .06], .06); a = g.at('ankleR'); g.box([0, .02, a[2] + .05], [.5, .04, .7], DARK); g.tube([-.20, .135, a[2] + .10], [.20, .135, a[2] + .10], .04, PAD)
@@ -118,4 +118,4 @@ ex('Eccentric Nordic Assisted', 'h g.4 ca.3 lb.3', [{**nordic(2), **CHEST}, {**n
 FLAT = dict(u=(.36, -1, -.18), el=(1, 0, -.2), eb=10, tw=175)
 def slide(lean, y): return dict(lean=lean)
 def slider(g): [g.move(0, .20, .20, DARK, lambda i, k=k: g.sole(k, i, -.004, -.03) * V(1, 0, 1), lambda i, k=k: g.sole(k, i, -.004, -.03) * V(1, 0, 1) + V(0, .014, 0)) for k in 'LR']
-ex('Towel Slide Leg Curl', 'h g.7 ca.3 lb.3', [{**up_(8), 'fz': .27, 'fp': -28}, {**up_(27), 'fz': .0, 'fp': 0}], 4.0, None, {**BRIDGE, 'fy': .012}, gear=lambda g: (g.mat(-1.5, -.45), slider(g)), **ONBACK)
+ex('Towel Slide Leg Curl', 'h g.7 ca.3 lb.3', [{**down_(8), 'fz': .27, 'fp': -28}, {**down_(27), 'fz': .0, 'fp': 0}], 4.0, None, {**BRIDGE, **PALMS, 'fy': .012}, rig='palm-flat', gear=lambda g: (g.mat(-1.5, -.45), slider(g)), **ONBACK)
