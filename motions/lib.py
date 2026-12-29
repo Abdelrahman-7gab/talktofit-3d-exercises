@@ -37,7 +37,7 @@ def ex(name, muscle, keys, seconds=3.4, times=None, base=None, rig=None, camera=
     gear(g): extra equipment. Everything else sets the modes of the engine."""
     if times is None: times = [j / len(keys) for j in range(len(keys))] if flow else REP
     if isinstance(times, tuple) and len(times) == 4 and not isinstance(times[0], tuple): times = rep(times)
-    if rig is None: rig = 'palm-flat' if 'flat' in (modes.get('arm'), modes.get('armL'), modes.get('armR')) else 'grip' if prop or modes.get('arm') in ('bar', 'hang') else 'palm'
+    if rig is None: rig = 'palm-bend' if 'flat' in (modes.get('arm'), modes.get('armL'), modes.get('armR')) else 'grip' if prop or modes.get('arm') in ('bar', 'hang') else 'palm'
     ALL.append(dict(id=id or slug(name), name=name, muscles=muscles(muscle), seconds=seconds, rig=rig, camera=camera, prop=prop, held=held, gear=gear, bar=bar,
                     spec=dict(base=base or {}, keys=keys, times=times, flow=flow, modes=modes)))
 

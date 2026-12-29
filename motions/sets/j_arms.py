@@ -31,7 +31,14 @@ curl('Bayesian Curl', keys=[R1(k) for k in c((.14, -1, -.42), (.14, -1, -.24), t
 INCL = dict(lean=-42, hip=(0, .53, -.40), fw=.115, fo=14, fz=0, kn=(.3, .6, 1), nod=18)
 for n, m, tw in (('Dumbbell Incline Curl', BI, (50, 4)), ('Dumbbell Incline Hammer Curl', HM, (88, 88))): curl(n, m, c((.16, -1, -.06), (.14, -1, .06), tw=tw), base=INCL, root='fix', gear=lambda g: g.bench(False), camera=(1, .26, .6), **two_)
 curl('Spider Curl', keys=c((.02, -1, .06), (.02, -1, .16), (0, 0, -1), (0, 0, -1), tw=(2, 2), eb=(8, 122)), base=PRONEI, **{**PIK, 'af': 'w'})
-curl('Dumbbell Concentration Curl', keys=[dict(uL=(-.10, -1, .10), elL=(.30, 0, -1), ebL=10, twL=20), dict(uL=(-.10, -1, .16), elL=(.42, 0, -1), ebL=126, twL=6)], base=dict(hip=(0, .50, -.30), lean=44, bend=8, turn=0, twist=8, fw=.20, fo=28, fz=.10, kn=(.75, .4, .9), uR=(.52, -1, .30), elR=(1, 0, -.4), ebR=50, twR=120), prop='dumbbell', held='L', root='fix', gear=bench_seat, camera=(-.5, .22, 1))
+# Dumbbell Concentration Curl: the back of the arm rests on the inside of the thigh, the free hand lies open on the other leg
+def laid(places, fingers, palm, elbow):
+    """An open hand that lies somewhere: its place in the room, where the fingers point and where the palm looks."""
+    def arm(F, k, sd, sh, p, A): b = F.b; y = unit(V(*fingers)); z = V(*palm); z = unit(z - y * (z @ y)); Q = np.stack([np.cross(y, z), y, z], 1) @ b.p['gripR' + k].T; return V(*places[b.sex]), (lambda axis: Q), unit(V(*elbow))
+    return arm
+on_thigh = lambda S: dict(lean=46, bend=8, fw=.132, kn=(.59, .4, .9), uL=(-.156, -1, -.10)) if S > .97 else dict(lean=49, bend=10.5, fw=.132, kn=(.51, .4, .9), uL=(.072, -1, -.20))
+curl('Dumbbell Concentration Curl', keys=[dict(elL=(1.0, 0, -1), ebL=14, twL=14), dict(elL=(.36, 0, -1), ebL=126, twL=4)], base=dict(hip=(0, .50, -.30), lean=44, bend=8, twist=8, fo=24, fz=.10), own=on_thigh, root='fix', armR='own',
+     own_arm=laid({'male': (.29, .565, .125), 'female': (.232, .54, .115)}, (-.15, -.75, .60), (0, -.62, -.78), (.55, -.2, -1)), rig='grip-rest', prop='dumbbell', held='L', gear=bench_seat, camera=(-.5, .22, 1), touch=True, asis=True)
 # preacher bench
 def preacher(g, sides=.50):
     u = unit(g.at('elbowL') - g.at('shoulderL')); n = unit(np.cross(u, X)); n = n if n[1] > 0 else -n; n = unit(n * V(0, 1, 1)); m = (g.at('elbowL') * .62 + g.at('shoulderL') * .38) * V(0, 1, 1); k = g.pad(('upperL', 'fore0L'), n, (sides, .40, .07), centre=m + n * 0); t = np.cross(X, n); g.beam([0, .03, k[2]], k - n * .10, .06)

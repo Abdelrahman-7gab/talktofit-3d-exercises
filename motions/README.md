@@ -26,4 +26,6 @@ python3 motions/files.py                 # every clip has its equipment files
 
 `bodies.py` prepared the bodies in `data/rigs` once, from the original models. You do not need it to change a movement.
 
+`wrist.py` made `body-palm-bend-*` (an open hand on a wrist that bends back, for hands planted on the floor) from those bodies, `rest.py` made `body-grip-rest-*` (one fist, one open hand at rest), and `skin.py` retouched the wrists in `data/skins`. You do not need them either.
+
 The machines come from [gym3d](https://github.com/devteamdrew/gym3d). `GYM3D=<checkout> node tools/gym3d/export.mjs [piece]` exports them again.

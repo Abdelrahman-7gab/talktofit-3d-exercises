@@ -29,7 +29,7 @@ def parts(r):
     for i, n in enumerate(r.joints):
         if n.startswith('grip'): r.face[joint == i] = r.out[joint == i] @ r.at['gripR' + n[-1]]
     own = np.array(list(r.joints))[joint].astype(str); base = np.array([o.rstrip('LR').rstrip('012') for o in own]); side = np.array([o.rstrip('012')[-1:] for o in own]); firm = r.weight.max(1) > .85
-    leg = np.isin(base, ('thigh', 'shin', 'foot', 'toe', 'toes')); fore = np.isin(base, ('fore', 'grip')); trunk = ~leg & ~fore & ~np.isin(base, ('upper',)); take = lambda m, step: np.nonzero(m)[0][::step]
+    leg = np.isin(base, ('thigh', 'shin', 'foot', 'toe', 'toes')); fore = np.isin(base, ('fore', 'grip', 'carp')); trunk = ~leg & ~fore & ~np.isin(base, ('upper',)); take = lambda m, step: np.nonzero(m)[0][::step]
     r.inside = dict(legL=take(leg & firm & (side == 'L'), 3), legR=take(leg & firm & (side == 'R'), 3), legs=take(leg & firm, 4), trunk=take(trunk & firm & (base != 'pelvis') & (base != 'hips'), 3),
                     foreL=take(fore & firm & (side == 'L'), 9), foreR=take(fore & firm & (side == 'R'), 9), solid=take((trunk | leg) & firm, 3))
     return r.inside

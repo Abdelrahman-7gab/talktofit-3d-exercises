@@ -10,7 +10,7 @@
 | Exercise names (`motions/names.txt`) | Common gym names. The list was taken from version 1 of this repository; only the names were read. |
 | Camera views | Chosen for each exercise in `motions/sets/*.py`. |
 | Body segment masses | Winter, Biomechanics and Motor Control of Human Movement (published table). |
-| Body models, skins and base skin weights (`data/rigs`, `data/skins`) | The owner's own models, generated with [Tripo](https://www.tripo3d.ai) on a paid plan, the same as in version 1. Hip weights and flat hands are redone here in `motions/bodies.py`. |
+| Body models, skins and base skin weights (`data/rigs`, `data/skins`) | The owner's own models, generated with [Tripo](https://www.tripo3d.ai) on a paid plan, the same as in version 1. Hip weights and flat hands are redone here in `motions/bodies.py`. The bending wrist and the resting hand are made from the same bodies in `motions/wrist.py` and `motions/rest.py`, and the skin around the wrist is retouched by `motions/skin.py`. |
 | Players (`web`, `swift`, `android`) and clip format | The owner's own code, taken from version 1 and changed for the new equipment. |
 
 ## How this was kept apart from version 1

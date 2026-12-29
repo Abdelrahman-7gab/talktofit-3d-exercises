@@ -18,6 +18,7 @@ Arms    fk: u upper arm, el where the point of the elbow looks, eb elbow bend, t
         hang: straight arms down to a bar, bz forward of the shoulder, never inside the legs
         mix: like ik, but where fl is 1 the hand is at the place hw in the room (with palm=True lying flat on the floor)
         on: the hand is on a machine. hold(k, sw, p) gives the place of the fist and the direction of the thumb, in metres of the room
+        own: own_arm(flow, k, sd, shoulder, p, axes) gives the place of the grip joint, the turn of the hand as a function of the forearm, and the direction of the elbow
         rail: how far a bar on rails moves forward for every metre up
         flat: open hand on the floor at h (out, up, forward), hy fingers inwards
 """
@@ -215,6 +216,7 @@ class Flow:
                 u = m(g('u', k)); s = self.shift(sd, u, C, extra); sh = waist + C @ (sh0 + s); out['shoulders'][k] = s
                 out['hands'][k] = self.fk(k, sd, sh, u, el, g('eb', k), g('tw', k), g('wr', k)); continue
             u = self.last.get((i, k)); s = (self.shift(sd, u, C, extra) if u is not None else V(0, 0, 0)) + self.girdle.get((i, k), 0); out['shoulders'][k] = s; sh = waist + C @ (sh0 + s)
+            if mode == 'own': out['hands'][k] = self.g['own_arm'](self, k, sd, sh, p, A); continue
             if mode == 'on':
                 at, th = self.g['hold'](k, g('sw', k), p); d = at - sh; far = (b.arm + np.linalg.norm(b.grip[k])) * .997; self.miss[i, k] = max(0, length(d) - far); out['hands'][k] = (sh + d * min(1, far / length(d)), around(k, unit(th), b), el); continue
             if mode == 'head':      # the palm lies on the side of the head, the fingers point back
@@ -252,7 +254,7 @@ class Flow:
             out['hands'][k] = (at, q, el)
         if self.push is not None:      # keep hands and weights out of the body
             for j, k in enumerate('LR'):
-                v = self.push[i, j]
+                v = self.push[i, j] * (1 - float(np.clip(g('fl', k), 0, 1)) if self.arm[k] == 'mix' and self.g.get('palm') else 1)      # a hand that is down on the floor stays there
                 if self.arm[k] == 'flat' or not v.any(): continue
                 at, q, el = out['hands'][k]; sh = waist + C @ (b.p['shoulder' + k] - b.p['waist'] + out['shoulders'][k]); g_ = q(unit(at - sh)) @ b.grip[k]; d0 = np.linalg.norm(at - g_ - sh); d = at + v - g_ - sh; d1 = np.linalg.norm(d)
                 out['hands'][k] = (sh + d / d1 * np.clip(d1, min(d0, .38 * b.arm), max(d0, .990 * b.arm)) + g_, q, el)
@@ -458,6 +460,7 @@ class Flow:
         """Runs, then moves hands and weights that ended up inside the body to its surface, and runs again."""
         b, n = self.b, self.n; Ms, Ws, bars = self.run()
         if self.ease(Ws): Ms, Ws, bars = self.run()
+        if self.g.get('asis'): return Ms, Ws, bars      # the keys already keep the hands out of the body
         J = b.rig.joints; body = skin_part(b, ('pelvis', 'chest', 'neck', 'head', 'thigh', 'shin'), 6); hand = {k: skin_part(b, ('grip' + k, 'fore1' + k), 47) for k in 'LR'}
         if not hasattr(b, 'outward'):
             q, t = b.rig.rest, b.rig.tri; f = np.cross(q[t[:, 1]] - q[t[:, 0]], q[t[:, 2]] - q[t[:, 0]]); m = np.zeros_like(q); [np.add.at(m, t[:, c], f) for c in range(3)]; b.outward = m / np.maximum(np.linalg.norm(m, axis=1), 1e-12)[:, None]; b.own = b.rig.weight.argmax(1)

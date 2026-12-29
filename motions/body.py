@@ -28,6 +28,11 @@ CENTRES = {
 # Share of body mass and centre along the segment (Winter, Biomechanics and Motor Control).
 MASS = dict(trunk=.497, head=.081, upper=.028, fore=.022, thigh=.100, shin=.0465, foot=.0145)
 
+def half(A, B):
+    """The turn half way from A to B."""
+    D = B @ A.T; ang = np.degrees(np.arccos(np.clip((np.trace(D) - 1) / 2, -1, 1)))
+    return rot(unit(V(D[2, 1] - D[1, 2], D[0, 2] - D[2, 0], D[1, 0] - D[0, 1])), ang / 2) @ A if .5 < ang < 179 else A
+
 class Body:
     def __init__(self, rig: Rig):
         self.rig, self.h, self.sex = rig, rig.h, rig.sex
@@ -90,6 +95,7 @@ class Body:
             for i in range(3): put(f'fore{i}{k}', F[i], p['elbow' + k], elbow)
             G = M[at['grip' + k]]; G[:, :3] = Q @ p['gripR' + k]; G[:, 3] = grip
             for i in fingers[k]: M[i] = G
+            if 'carp' + k in at: put('carp' + k, half(F[2], Q), p['wrist' + k], wrist)      # a body of wrist.py: half of the bend sits in the wrist
         w['slack'] = slack
         return M, w
 

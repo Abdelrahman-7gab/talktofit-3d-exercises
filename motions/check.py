@@ -82,7 +82,7 @@ def check(args):
                     if e > most.get(kind, (0,))[0]: most[kind] = (e, f'{own[touch[j[x]]]} in {what} at {i / keys:.2f}')
     if most.get(False, (0,))[0] > .012: bad.append(f'gear {1000 * most[False][0]:.0f} mm: {most[False][1]}')
     if most.get(True, (0,))[0] > .035: bad.append(f'pad {1000 * most[True][0]:.0f} mm: {most[True][1]}')
-    arm = np.nonzero(np.isin(names, ('grip', 'fore')))[0][::61]; solid = ~np.isin(names, ('grip', 'fore', 'upper')); T = r.tri[solid[r.tri].all(1)]; worst, at = 0, 0
+    arm = np.nonzero(np.isin(names, ('grip', 'fore', 'carp')))[0][::61]; solid = ~np.isin(names, ('grip', 'fore', 'carp', 'upper')); T = r.tri[solid[r.tri].all(1)]; worst, at = 0, 0
     for i in frames[::3]:
         s = skins[i]; near = s[solid][::5]; face = {i: np.einsum('kij,kj->ki', M[i][r.weight.argmax(1)[solid][::5]][:, :, :3], outward(r)[solid][::5])}; pts = s[arm]; pts = pts[((pts > s[solid].min(0)) & (pts < s[solid].max(0))).all(1)]
         if len(pts):

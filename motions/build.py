@@ -30,7 +30,7 @@ def write(path, header, arrays):
     path.write_bytes(b'TTF1' + struct.pack('<I', start) + text.ljust(start - 8) + out)
 
 def body(rig, sex):
-    if (rig, sex) not in BODIES: r = Rig(f'body-{rig}-{sex}'); BODIES[rig, sex] = Body(r), hashlib.sha256(r.raw).hexdigest(), muscles.areas(r)
+    if (rig, sex) not in BODIES: r = Rig(f'body-{rig}-{sex}'); BODIES[rig, sex] = Body(r), hashlib.sha256(r.raw).hexdigest(), muscles.areas(Rig(f'body-palm-flat-{sex}') if rig == 'palm-bend' else r)      # same skin, and the muscles are found by the weights
     return BODIES[rig, sex]
 
 def build(job):

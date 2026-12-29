@@ -62,7 +62,7 @@ seq('Double Kettlebell Clean and Press', 'fd g.8 sd.7 tr.7 h.7 q.6 tp.5', [(0, d
 def sq(z=.30, x=.19): return dict(hip=(0, .475, -.28), lean=86, fp=40, fz=0, fl=1, hw=(x, 0, z), nod=-14, kn=(.4, .2, 1))
 AIR = dict(hip=(0, .485, -.20), lean=87, fp=52, fz=-.56, fy=.10, fl=1); PL = dict(hip=(0, .405, -.195), lean=78, fp=62, fz=-1.052, fl=1, nod=-10, kn=(.05, -.3, 1)); LOWP = dict(hip=(0, .235, -.155), lean=91, fp=64, fz=-1.052, fl=1, nod=-14, kn=(.05, -.3, 1), el=(.75, .1, -.75))
 UPJ = dict(hip=(0, 1.215, -.015), fy=.19, fp=36, h=(.06, .58, .14), el=(1, -.2, .3), th=(-1, .1, 0)); STAND = dict(hip=(0, .950, -.015), lean=2, h=(.06, -.56, .12)); TAKE = dict(hip=(0, .74, -.14), lean=30, h=(.12, -.40, .22), th=(-1, .1, 0)); LAND = dict(hip=(0, .82, -.10), lean=22, h=(.12, -.10, .42))
-BU = dict(fw=.075, fo=8, kn=(.2, 0, 1), th=(0, .2, 1), el=(.6, -.2, -.9), hw=(.19, 0, .30)); BK = dict(root='fix', arm='mix', palm=True, rig='palm-flat', fast=True, camera=(1, .20, .55))
+BU = dict(fw=.075, fo=8, kn=(.2, 0, 1), th=(0, .2, 1), el=(.6, -.2, -.9), hw=(.19, 0, .30)); BK = dict(root='fix', arm='mix', palm=True, rig='palm-bend', fast=True, camera=(1, .20, .55))
 BM = 'q ch.8 fd.7 co.7 tr.6 g.7 ca.4'
 seq('Burpee', BM, [(0, STAND), (.13, sq()), (.215, AIR), (.29, PL), (.39, LOWP), (.50, PL), (.575, AIR), (.65, sq()), (.745, TAKE), (.80, {**UPJ, 'hip': (0, 1.045, -.02), 'fy': .02, 'fp': 32, 'lean': 4, 'h': (.05, .20, .40)}), (.85, UPJ), (.93, {**LAND, 'th': (-1, .1, 0)})], 4.4, BU, **BK)
 seq('Squat Thrusts', 'q co.8 fd.6 g.6 ca.4', [(0, STAND), (.20, sq()), (.32, AIR), (.43, PL), (.53, PL), (.64, AIR), (.76, sq())], 2.8, BU, **BK)
