@@ -33,7 +33,10 @@ db_press('Dumbbell Single Arm Chest Press', CH + ' co.3', keys=[dict(hL=(.02, -.
 db_press('Kettlebell Bench Press', CH, prop='kettlebell-rack', th=(-.8, .6, 0)); db_press('Kettlebell Incline Bench Press', INC, 30, prop='kettlebell-rack', th=(-.8, .6, 0), low=(.22, -.09, .11)); db_press('Kettlebell Floor Press', 'tr ch.9 fd.5', prop='kettlebell-rack', th=(-.8, .6, 0), low=(.20, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM)
 # flies
 FLY = [dict(u=(.05, -.04, 1), el=(1, -.15, 0), eb=16, tw=4), dict(u=(1, -.14, -.04), el=(0, -.25, -1), eb=32, tw=4)]
-def fly(name, m='ch fd.5 bi.25', a=0, keys=FLY, **kw): ex(name, m, keys, 3.8, PRESS, lying(a), **{'prop': 'dumbbell', 'held': 'LR', 'gear': lambda g: g.bench(False), **LIE(a), **kw})
+def level(a, v):
+    """A direction given for a flat bench that stays the same in the room on a bench at `a` degrees."""
+    return v[0], *over(a, -v[1], v[2])
+def fly(name, m='ch fd.5 bi.25', a=0, keys=FLY, **kw): ex(name, m, [{**k, 'u': level(a, k['u']), 'el': level(a, k['el'])} for k in keys], 3.8, PRESS, lying(a), **{'prop': 'dumbbell', 'held': 'LR', 'gear': lambda g: g.bench(False), **LIE(a), **kw})
 fly('Dumbbell Chest Fly'); fly('Dumbbell Incline Chest Fly', a=30); fly('Dumbbell Decline Chest Fly', a=-18); fly('Incline Dumbbell Fly with Twist', a=30, keys=[dict(u=(.03, -.05, 1), el=(1, -.15, 0), eb=16, tw=82), FLY[1]])
 def cables(y=.22, bench=True, x=1.10, z=None):
     def g_(g):

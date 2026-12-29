@@ -57,7 +57,7 @@ def bars(g):
     for s, k in SIDES_: x, _, z = g.grip(k, 0); g.tube([x, y, z - .42], [x, y, z + .30], .019); g.beam([x, 0, z - .40], [x, y, z - .40], .055); g.beam([x, 0, z + .26], [x, y, z + .26], .055); g.box([x, .02, z - .07], [.07, .04, .95])
     g.beam([g.grip('L', 0)[0], .10, z - .40], [g.grip('R', 0)[0], .10, z - .40], .05)
 DIP = {'h': (.285, 1.20, 0), 'th': (0, 0, 1), 'el': (.45, .1, -1), 'hf': 4, 'kb': 62, 'ha': 1, 'hr': 0, 'ap': 22}; DK = dict(root='fix', leg='fk', arm='ik', hand='w', rig='grip', gear=bars, camera=(.9, .2, .9))
-ex('Parallel Bar Dips', 'ch tr.9 fd.6', [dict(hip=(0, 1.295, -.005), lean=4), dict(hip=(0, 1.02, -.17), lean=30, hf=2, nod=-6)], 3.2, LOWER, DIP, **DK)
+ex('Parallel Bar Dips', 'ch tr.9 fd.6', [dict(hip=(0, 1.295, -.005), lean=4), dict(hip=(0, 1.02, -.10), lean=28, hf=34, nod=-6)], 3.2, LOWER, DIP, **DK)
 ex('Parallel Bar Support Hold', 'tr fd.5 la.4 co.4', [dict(hip=(0, 1.300, .0), lean=1), dict(hip=(0, 1.302, .002), lean=1)], 4.0, HOLD, {**DIP, 'kb': 4, 'ap': 40}, **DK)
 def bench_behind(g): bench_x(.46, g.grip('R', 0)[2] - .115)(g)
 ex('Bench Dips', 'tr fd.6 ch.4', [dict(hip=(0, .512, .165), lean=-4), dict(hip=(0, .30, .195), lean=2)], 3.2, LOWER, {'h': (.24, .455, 0), 'th': (-1, 0, 0), 'el': (.25, .2, -1), 'fw': .06, 'fo': 4, 'fz': .99, 'fp': -18, 'kn': (.05, 1, .2), 'sh': (0, .0, 0)}, root='fix', arm='ik', hand='w', rig='palm', gear=bench_behind, camera=(1, .22, .5))
