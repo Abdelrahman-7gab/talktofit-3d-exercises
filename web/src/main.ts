@@ -113,9 +113,11 @@ function mark() {
 }
 
 function list() {
-  const words = search.value.toLowerCase().split(/\s+/)
+  const words = search.value.toLowerCase().split(/\s+/).filter(Boolean)
+  const named = (e: Exercise, word: string) => e.name.toLowerCase().includes(word)
+  const works = (e: Exercise, word: string) => e.muscles.some((m) => m.name.toLowerCase().includes(word))
   shown = exercises.filter(
-    (e) => words.every((w) => e.name.toLowerCase().includes(w)) && (!filter.value || e.muscles.some((m) => m.name === filter.value)),
+    (e) => words.every((w) => named(e, w) || works(e, w)) && (!filter.value || e.muscles.some((m) => m.name === filter.value)),
   )
   // With a muscle chosen, the exercises that work it hardest come first. Equal shares keep their order.
   if (filter.value) {
@@ -123,6 +125,9 @@ function list() {
     const share = (e: Exercise) => Math.max(...e.muscles.filter((m) => m.name === filter.value).map((m) => m.share))
     shown.sort((a, b) => share(b) - share(a))
   }
+  // Exercises with every word in their name come first, then those that only work the muscle.
+  const byName = (e: Exercise) => words.every((w) => named(e, w))
+  shown.sort((a, b) => Number(byName(b)) - Number(byName(a)))
   $('count').textContent = shown.length === 1 ? '1 exercise' : `${shown.length} exercises`
   $('list').replaceChildren(
     ...shown.map((e) => {
