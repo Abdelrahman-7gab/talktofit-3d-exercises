@@ -140,12 +140,13 @@ def seat_on(name, P, keys, base, sit, hs, drive, thumb, sides='LR', slide=0., ge
     fit(name, keys, base, root='sit', sit=sit, hold=hold, gear=g_, **arms, **kw)
 FOLD = dict(uR=(.22, -1, .42), elR=(.5, 0, -1), ebR=34, twR=100)
 
-def chest(name, piece, lo, hi, base, sides='LR', **kw):
+def chest(name, piece, lo, hi, base, sides='LR', e0=(.8, -1, -.6), e1=(.6, -1, -.3), **kw):
+    """e0, e1: where the elbows point at the start and at the end. Low enough that the forearms push along the way of the handles."""
     P = Piece(piece); back, seat = P.spot('^back'), P.spot('^seat'); lean = lean_of(P, back)
-    K = [dict(sw=lo, el=(1, -.25, -.55)), dict(sw=hi, el=(1, -.4, -.2))] if sides == 'LR' else [dict(swL=lo, elL=(1, -.5, -.6)), dict(swL=hi, elL=(1, -.5, -.2))]
+    K = [dict(sw=lo, el=e0), dict(sw=hi, el=e1)] if sides == 'LR' else [dict(swL=lo, elL=e0), dict(swL=hi, elL=e1)]
     seat_on(name, P, K, {**dict(hip=(0, .7, .05), lean=lean, bend=2, nod=-lean * .55, fw=.13, fo=14, fz=.50, kn=(.35, .4, 1)), **({} if sides == 'LR' else FOLD), **base}, pads(P, (('chest', 'pelvis'), back, (0, 0, 1), None), (('pelvis', 'thigh'), seat, UP, None)), P.spots('arm .foam'), iso(P), (1, 0, 0), sides, af='c', camera=(1, .24, .8), **kw)
-chest('Machine Chest Press', 'iso-bench-press', .27, .92, {}, own=-.15); chest('Incline Machine Chest Press', 'iso-incline-press', .0, .52, {}, own=-.13); chest('Lever Incline Single Arm Chest Press', 'iso-incline-press', .0, .52, {}, 'L', own=-.13)
-chest('Decline Machine Chest Press', 'iso-decline-press', .34, 1., dict(fz=.60, fy=.10), own=-.10, gear=lambda g: g.box([0, .05, .60 * g.S], [.56, .098, .36], 0x3A4048)); chest('Machine Plate Loaded Front Military Press', 'iso-shoulder-press', .06, .59, dict(fz=.665, fw=.115), own=-.06, rig='overhead')
+chest('Machine Chest Press', 'iso-bench-press', .32, .92, {}, own=-.15, e0=(.6, -1, -.6), e1=(.3, -1, -.3), slide=-.045, stiff=True); chest('Incline Machine Chest Press', 'iso-incline-press', .0, .52, {}, own=-.13); chest('Lever Incline Single Arm Chest Press', 'iso-incline-press', .0, .52, {}, 'L', own=-.13)
+chest('Decline Machine Chest Press', 'iso-decline-press', .34, 1., dict(fz=.60, fy=.10), own=-.10, e0=(1, -1, -.6), e1=(1, -1, -.3), gear=lambda g: g.box([0, .05, .60 * g.S], [.56, .098, .36], 0x3A4048)); chest('Machine Plate Loaded Front Military Press', 'iso-shoulder-press', .06, .59, dict(fz=.665, fw=.115), own=-.06, e0=(.3, -1, .4), e1=(.3, -1, .4), slide=-.05, rig='overhead')
 def shoulder():
     P = centred('shoulder-press', .17); back, seat = P.spot('^back'), P.spot('^seat'); hs = P.spots('^press arm', 'grips'); lean = lean_of(P, back)
     seat_on('Selectorized Overhead Press Machine', P, [dict(sw=.16, el=(1, -.9, .1)), dict(sw=.75, el=(1, -.5, .2))], dict(hip=(0, .55, .45), lean=lean, bend=2, nod=-lean * .55, fw=.13, fo=14, fz=.86, kn=(.35, .4, 1)), pads(P, (('chest', 'pelvis'), back, (0, 0, 1), None), (('pelvis', 'thigh'), seat, UP, None)), hs, one(P), (1, 0, .3), own=-.13, af='c', rig='overhead', camera=(1, .24, .8))
