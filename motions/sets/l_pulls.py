@@ -33,7 +33,7 @@ ex('Foot Assisted Pull-Up', PM + ' q.3', [{**LOW, 'bar': (.70, .06), 'lean': 2},
 def assisted(g):
     rack(g); k = lambda i: (g.at('kneeL', i) + g.at('kneeR', i)) / 2 + V(0, -.075, -.10); g.move(1, .40, .30, PAD, lambda i: k(i) + V(0, -.07, 0), k); g.move(1, .06, .06, FRAME, lambda i: k(i) + V(0, -.10, 0), lambda i: V(0, k(i)[1] - .10, -.62)); g.beam([0, 0, -.64], [0, 2.2, -.64], .08); g.box([0, .03, -.4], [.62, .06, .9]); g.tower(-.72, .5, height=2.1)
 pullup('Machine Assisted Pull Up', gear=assisted, base=dict(hf=0, kb=88, ha=1, ap=50))
-pullup('L-Sit Pull-Up', PM + ' co.7 hf.6', gear=neutral_rack, **{k: v for k, v in NEUT.items() if k != 'gear'}, base=dict(hf=88, kb=5, ha=1, ap=26), low=dict(lean=2), top=dict(lean=-10))
+pullup('L-Sit Pull-Up', PM + ' co.7 hf.6', gear=neutral_rack, **{k: v for k, v in NEUT.items() if k != 'gear'}, base=dict(hf=88, kb=5, ha=1, ap=26), low=dict(bar=(.73, .17), lean=2), top=dict(lean=-10))
 HOLDK = [dict(bar=(.75, .0), sh=(0, .014, 0), lean=-1), dict(bar=(.75, .0), sh=(0, .014, 0), lean=1)]
 pullup('Dead Hang', 'fa la.4 ub.3', keys=HOLDK, sec=4.0, times=HOLD, base=dict(hf=0, kb=8)); pullup('Scapular Pull-Up', 'tp.8 ub la.7', keys=[dict(bar=(.75, .0), sh=(0, .020, 0), lean=0), dict(bar=(.75, .02), sh=(0, -.052, -.018), lean=-8, nod=-6)], sec=2.8, times=REP, base=dict(hf=0, kb=10))
 def towels(g):
