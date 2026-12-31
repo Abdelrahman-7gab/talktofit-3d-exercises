@@ -7,7 +7,7 @@ movement starts).
 import re
 import numpy as np
 from body import V, unit
-from flow import AIM, ONE, SIDED, settle, spread
+from flow import AIM, ONE, SIDED, ground, settle, spread
 
 LR = ('L', 'R')
 num = lambda v: np.asarray(v, float)
@@ -62,7 +62,7 @@ def top(**d): return lambda K, w: add(1, 0, **d)(K, (1 - bent_over(K)) ** 2)
 
 def expand(b, spec):
     """The key poses of an exercise with every angle and place written out."""
-    m = spec['modes']; base = {**spec['base'], **(m['own'](b.h / 1.82) if 'own' in m else {})}; spec = settle(b, {**spec, 'base': base})
+    m = spec['modes']; base = {**spec['base'], **(m['own'](b.h / 1.82) if 'own' in m else {})}; spec = ground(b, settle(b, {**spec, 'base': base}))
     all_ = {k + s: v for k, v in SIDED.items() for s in LR}; return [{**all_, **ONE, **spread(base), **spread(k)} for k in spec['keys']]
 
 def effort(spec):
@@ -79,7 +79,7 @@ def part(o, k, amount):
 
 def spoil(b, e, mistake, amount=1.):
     """The description of the exercise with this mistake, or with only part of it."""
-    s = e['spec']; K = expand(b, s); K0 = [dict(k) for k in expand(b, s)]; w = effort(s); modes = {k: v for k, v in s['modes'].items() if k not in ('own', 'fit')}; opts = {}
+    s = e['spec']; K = expand(b, s); K0 = [dict(k) for k in expand(b, s)]; w = effort(s); modes = {k: v for k, v in s['modes'].items() if k not in ('own', 'fit')}; opts = {}; modes['ground'] = [q for q in modes.get('ground', []) if len(q) < 5]
     for c in mistake[4]:
         if isinstance(c, dict): opts.update(c)
         else: c(K, w)

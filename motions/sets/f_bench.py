@@ -21,16 +21,16 @@ bar_press('JM Press', 'tr ch.5 fd.4', gw=.125, keys=[dict(bar=(-.06, .62), el=(.
 # on the floor
 def on_floor(y=.115): return {'hip': (0, .155, -.40), 'fz': .10, 'fw': .10, 'kn': (.2, 1, 0), 'lean': -90, 'bend': 0, 'nod': 8}
 FM = lambda g: g.mat(-1.15, .30)
-bar_press('Barbell Floor Press', 'tr ch.9 fd.5', keys=[dict(bar=(-.04, .62), el=(1, -.6, -.2)), dict(bar=(-.13, .27), el=(.75, -.7, -.35))], gw=.20, floor=on_floor(), gear=FM)
+bar_press('Barbell Floor Press', 'tr ch.9 fd.5', keys=[dict(bar=(-.04, .62), el=(1, -.6, -.2)), dict(bar=(-.165, .27), el=(.75, -.7, -.35))], gw=.20, floor=on_floor(), gear=FM, ground=[('upperL', 'bar', 1, -.004, (1,))])
 # dumbbells and kettlebells
 IN, NEU = (-1, 0, 0), (-.25, 1, 0)
 def db_press(name, m, a=0, th=IN, low=(.235, -.12, .11), top=None, el=(.8, -.6, -.6), prop='dumbbell', floor=None, held='LR', gear=None, keys=None, sec=3.4, **kw):
     ex(name, m, keys or [dict(h=top or (.02, *over(a, .02, .64)), el=(1, -.6, -.2)), dict(h=low, el=el)], sec, PRESS, {**lying(a), 'th': th, **(floor or {})}, prop=prop, held=held, arm='ik', gear=gear or (lambda g: g.bench(False)), **{**LIE(a), **kw})
 db_press('Dumbbell Bench Press', CH); db_press('Dumbbell Incline Bench Press', INC, 30, low=(.235, -.09, .11)); db_press('Dumbbell Decline Bench Press', 'ch tr.6 fd.4', -18)
 db_press('Neutral-Grip Dumbbell Bench Press', 'ch tr.8 fd.6', th=NEU, low=(.10, -.20, .10), el=(.35, -1, -.6)); db_press('Dumbbell Neutral High Incline Bench Press', 'fd ch.8 tr.6', 50, th=NEU, low=(.12, -.09, .12), top=(.02, *over(50, .09, .60)), el=(.4, -1, -.5))
-db_press('Floor Press', 'tr ch.9 fd.5', low=(.21, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM)
+db_press('Floor Press', 'tr ch.9 fd.5', low=(.21, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM, ground=[('upperL', 'h', 2, -.004, (1,))])
 db_press('Dumbbell Single Arm Chest Press', CH + ' co.3', keys=[dict(hL=(.02, -.02, .64), el=(1, -.6, -.2)), dict(hL=(.235, -.12, .11), el=(.8, -.6, -.6))], held='L', floor={'uR': (.55, -1, .25), 'elR': (1, 0, -.4), 'ebR': 100, 'twR': 100}, armR='fk')
-db_press('Kettlebell Bench Press', CH, prop='kettlebell-rack', th=(-.8, .6, 0)); db_press('Kettlebell Incline Bench Press', INC, 30, prop='kettlebell-rack', th=(-.8, .6, 0), low=(.22, -.09, .11)); db_press('Kettlebell Floor Press', 'tr ch.9 fd.5', prop='kettlebell-rack', th=(-.8, .6, 0), low=(.20, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM)
+db_press('Kettlebell Bench Press', CH, prop='kettlebell-rack', th=(-.8, .6, 0)); db_press('Kettlebell Incline Bench Press', INC, 30, prop='kettlebell-rack', th=(-.8, .6, 0), low=(.22, -.09, .11)); db_press('Kettlebell Floor Press', 'tr ch.9 fd.5', prop='kettlebell-rack', th=(-.8, .6, 0), low=(.20, -.12, .265), el=(.75, -.65, -.3), floor=on_floor(), gear=FM, ground=[('upperL', 'h', 2, -.004, (1,))])
 # flies
 FLY = [dict(u=(.05, -.04, 1), el=(1, -.15, 0), eb=16, tw=4), dict(u=(1, -.14, -.04), el=(0, -.25, -1), eb=32, tw=4)]
 def level(a, v):

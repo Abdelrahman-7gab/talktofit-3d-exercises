@@ -40,13 +40,13 @@ ex('Roman Chair 45 Degree Side Bend', 'ob co.6 lb.4', [dict(side=-10), dict(side
 SUP = dict(lean=90, floor=.012, ap=62, ha=4, kb=3, el=(1, 0, 0), eb=10, tw=175)
 for n, p in (('Supermans', None), ('Dumbbell Superman', 'dumbbell-small')): ex(n, 'lb g.8 ub.5 h.4 rd.4', [dict(u=(.22, 1, -.02), nod=-4), dict(u=(.22, 1, -.20), bend=-19, hf=-15, nod=-10)], 3.8, (.06, .36, .56, .90), SUP, root='rest', on=('pelvis', 'chest', 'thigh'), leg='fk', af='c', prop=p, held='LR' if p else None, camera=(1, .25, .4), gear=lambda g: g.mat(-1.0, 1.15))
 # --- on the side
-SIDE = dict(root='rest', on=('pelvis', 'chest', 'thigh', 'shin'), af='c', camera=(.15, .3, 1), gear=None)
+SIDE = dict(root='rest', on=('pelvis', 'chest', 'thigh', 'shin'), af='c', ground=[('chest', 'pside', None, .015), ('upperL', 'uL', 0, -.004)], camera=(.15, .3, 1), gear=None)
 def loop(g, bone='thigh', f=.84, r=.075, w=.045):
     """Mini band around both legs."""
     g.loop(bone, f, w)
 def sidemat(g): g.box([-.05, .006, 0], [1.9, .012, .62], BLUE, .005)
-ex('Banded Clamshell', 'ab g.9', [dict(knR=(.02, 0, 1), pside=90), dict(knR=(.95, 0, .42), pside=87)], 3.0, None, {**SIDELIE, 'floor': .019, 'ft': (.05, -.59, .02), 'kn': (0, 0, 1), 'fp': 40}, **{**SIDE, 'gear': lambda g: (sidemat(g), loop(g))}, leg='ikp')
-ex('Bodyweight Hip Abduction', 'ab g.8', [dict(haR=2), dict(haR=40)], 3.0, None, {**SIDELIE, 'floor': .019, 'hfL': 24, 'kbL': 34, 'haL': 0, 'hfR': -4, 'kbR': 5}, **{**SIDE, 'gear': sidemat}, leg='fk')
+ex('Banded Clamshell', 'ab g.9', [dict(knR=(.02, 0, 1), pside=90), dict(knR=(.95, 0, .42), pside=87)], 3.0, None, {**SIDELIE, 'tilt': -12, 'floor': .019, 'ft': (.05, -.59, .02), 'kn': (0, 0, 1), 'fp': 40}, **{**SIDE, 'gear': lambda g: (sidemat(g), loop(g))}, leg='ikp')
+ex('Bodyweight Hip Abduction', 'ab g.8', [dict(haR=2), dict(haR=40)], 3.0, None, {**SIDELIE, 'tilt': -12, 'floor': .019, 'hfL': 24, 'kbL': 34, 'haL': 0, 'hfR': -4, 'kbR': 5}, **{**SIDE, 'gear': sidemat}, leg='fk')
 # --- on one leg
 STANDR = {'fwR': .022, 'foR': 5, 'knR': (.05, 0, 1), 'drop': .008, 'kbL': 6}; FK1 = dict(legL='fk', lf='w', root='balx')
 ex('Band Hip Abduction', 'ab g.7', [dict(haL=8, side=0), dict(haL=36, side=-6, pside=-4)], 2.8, None, {**STANDR, **HIPS, 'hfL': 4, 'apL': -6}, gear=lambda g: loop(g, 'shin', .84, .065, .035), camera=(.35, .2, 1), **FK1)
