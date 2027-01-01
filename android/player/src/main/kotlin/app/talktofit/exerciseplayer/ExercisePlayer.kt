@@ -2,6 +2,7 @@ package app.talktofit.exerciseplayer
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
@@ -33,7 +34,8 @@ fun ExercisePlayer(
 ) {
     AndroidView(
         factory = { ExercisePlayerView(it).apply { tag = Shown() } },
-        modifier = modifier,
+        // Before Android 12 the view erases all that is drawn behind it, not only its own place.
+        modifier = modifier.clipToBounds(),
         update = { view ->
             val shown = view.tag as Shown
             view.onMuscle = onMuscle

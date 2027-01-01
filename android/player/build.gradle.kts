@@ -7,7 +7,7 @@ android {
     namespace = "app.talktofit.exerciseplayer"
     compileSdk = 36
     defaultConfig {
-        minSdk = 31
+        minSdk = 29
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true }
