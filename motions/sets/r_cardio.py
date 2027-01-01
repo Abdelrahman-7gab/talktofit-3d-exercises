@@ -44,6 +44,7 @@ def on_deck(name, sec, slope, m, **k):
     def g_(g): t = treadmill(slope); old = None; from shapes import Mesh, placed; mesh = g.mesh; g.mesh = q = Mesh(); t(g); g.mesh = mesh; placed(mesh, np.eye(3), V(0, .125, 0), lambda w: [setattr(w, a, v) for a, v in vars(q).items()]); [g.beam([s * .30, .0, z], [s * .30, .02 + abs(np.tan(np.radians(slope))) * .55 + np.tan(np.radians(slope)) * z, z], .07, .10, DARK) for s in (-1, 1) for z in (-.76, .84)]
     cycle(name, m, f, sec, base=WB if k.get('duty', 0) > .5 else GB, rig='palm', gear=g_)
 on_deck('Treadmill Run', .72, 0, RUNM); on_deck('Incline Treadmill Walk', 1.10, 8.53, WALKM, **{**WALK, 'lean': 9, 'L': .31, 'B': .27})
+run('Walking', 1.12, 'g q h.5 ca.5', base=WB, **WALK)        # level ground, on the spot: no machine and no floor piece, which the feet would slide over
 run('Long Run', .74, L=.21, B=.31, lift=.24, bounce=.015, arms=28); run('Tempo Run', .68, L=.25, B=.38, lift=.32, heel=52, lean=9, arms=38); run('Running Intervals', .60, L=.28, B=.44, duty=.31, lift=.40, heel=56, lean=11, arms=46, bounce=.022, low=.026); run('Running Cooldown', .82, L=.17, B=.25, duty=.42, lift=.17, heel=42, lean=5, arms=20, bounce=.012)
 def hill(slope):
     def g_(g): t = np.tan(np.radians(slope)); y = lambda z: abs(t) * .55 * g.S + t * z; g.beam([0, y(-.9) - .015, -.9], [0, y(1.0) - .015, 1.0], .95, .03, 0x8E9A7B)

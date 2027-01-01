@@ -26370,6 +26370,43 @@
   "set": "r_cardio"
  },
  {
+  "id": "walking",
+  "name": "Walking",
+  "muscles": [
+   {
+    "name": "Glutes",
+    "share": 1.0
+   },
+   {
+    "name": "Quads",
+    "share": 1.0
+   },
+   {
+    "name": "Hamstrings",
+    "share": 0.5
+   },
+   {
+    "name": "Calves",
+    "share": 0.5
+   }
+  ],
+  "mistakes": [
+   {
+    "id": "stride",
+    "label": "Foot lands too far in front",
+    "region": "feet"
+   },
+   {
+    "id": "slouch",
+    "label": "Upper back slouches",
+    "region": "back"
+   }
+  ],
+  "frames": 34,
+  "fps": 30,
+  "set": "r_cardio"
+ },
+ {
   "id": "long-run",
   "name": "Long Run",
   "muscles": [

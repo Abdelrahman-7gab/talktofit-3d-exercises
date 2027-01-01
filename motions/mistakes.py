@@ -191,7 +191,8 @@ def of(e):
         lying = m.get('root') == 'sit' and legs != 'on' and lean < -80
         lift = [M('hips', 'Hips come off the bench', 'hips', 'side', add(1, .5, lean=-13, bend=6, nod=9), dict(lone='chest'))] if lying else []
         if has('fly'): return [bent(50 if not has('twist') else 34, 'Elbows bend into a press'), far('Arms go too low', 'shoulders', 1.28), *lift][:3]
-        if has('skullcrusher', 'tate', 'jm-press'): return ([M('wide', 'Elbows spread apart', 'elbows', 'home', add(1, .8, u=(.42, 0, 0), el=(.8, 0, 0)))] if arm == 'fk' else [flare(start=.8)]) + [half('Only half of the way', 'elbows', .5, 'side'), *lift][:2]
+        if has('tate'): return [M('wide', 'Elbows spread apart', 'elbows', 'home', add(1, .6, h=(.085, 0, 0)), put(1, .6, el=(1, .45, .1))), half('Only half of the way', 'elbows', .5, 'side'), *lift]
+        if has('skullcrusher', 'jm-press'): return ([M('wide', 'Elbows spread apart', 'elbows', 'home', add(1, .8, u=(.42, 0, 0), el=(.8, 0, 0)))] if arm == 'fk' else [flare(start=.8)]) + [half('Only half of the way', 'elbows', .5, 'side'), *lift]
         if has('pullover'): return [M('arch', 'Ribs lift and the back arches', 'back', 'side', add(1, .1, lean=20, bend=-31, nod=4)), half('Only half of the way', 'shoulders', .5, 'side'), TEMPO]
         return [flare(el=(1, .05, .15), amount=.9 if arm == 'bar' and not has('close') else .5), half('Only half of the way down', 'chest', .48, 'side'), *lift]
     if set_ == 'g_push':

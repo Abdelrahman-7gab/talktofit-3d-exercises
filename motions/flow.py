@@ -422,7 +422,24 @@ class Flow:
         if not hasattr(self, 'joined'): self.joined = self.arm['L'] == self.arm['R'] == 'ik' and all(np.allclose(p['hL'], p['hR']) for p in self.P) and min(np.linalg.norm(w['gripL'] - w['gripR']) for w in Ws) < .17
         return self.joined
 
+    def apart(self, out, prop, held):
+        """apart=True: two weights side by side may touch and no more, whatever the width of the shoulders. A hand whose weight would go over the middle is moved out."""
+        J = self.b.rig.joints; n = self.n; w0 = max(2, n // 16); ker = np.hanning(2 * w0 + 3)[1:-1]; ker /= ker.sum()
+        for _ in range(8):
+            Ms = out[0]; need = np.zeros((n, 2))
+            for j, (sd, k) in enumerate(SIDES):
+                G = Ms[:, J.index('grip' + k)]; need[:, j] = [.002 - (sd * (prop @ g[:, :3].T + g[:, 3])[:, 0]).min() for g in G] if k in held else 0.
+            need = np.maximum(need, 0)
+            if need.max() < .001: break
+            top = np.max([np.roll(need, i, 0) for i in range(-w0, w0 + 1)], 0); smooth = sum(ker[i + w0] * np.roll(top, i, 0) for i in range(-w0, w0 + 1))
+            add = np.zeros((n, 2, 3)); add[:, :, 0] = smooth * [sd for sd, _ in SIDES]; self.push = add if self.push is None else self.push + add; out = self.run()
+        return out
+
     def clear_run(self, prop=None, held=(), two=False, more=None):
+        out = self.clear_all(prop, held, two, more)
+        return self.apart(out, prop, held) if self.g.get('apart') and prop is not None and held else out
+
+    def clear_all(self, prop=None, held=(), two=False, more=None):
         """clear_near, and where that leaves something inside the body, clear_far. more(Ms, Ws, bars) gives what else hangs on the hands."""
         Ms, Ws, bars = self.clear_near(prop, held, two); free = [k for k in 'LR' if self.arm[k] not in ('flat', 'on', 'head')]
         if not free or self.g.get('touch'): return Ms, Ws, bars

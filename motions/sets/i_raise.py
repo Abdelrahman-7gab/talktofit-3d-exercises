@@ -59,8 +59,8 @@ PRONEI = dict(lean=52, hip=(0, .70, -.32), fw=.115, fo=8, fz=-.62, fp=44, kn=(.1
 REAR = [dict(u=(.02, -.10, 1), el=(1, -.2, 0), eb=14, tw=6), dict(u=(1, -.04, .05), el=(0, -.2, -1), eb=18, tw=6)]
 RM = 'rd ub.7 tp.4 sd.4'
 ex('Dumbbell Incline Front Raise', 'fd sd.4 ub.3', [dict(u=(.04, -.75, .85), el=(1, 0, -.2), eb=10, tw=92), dict(u=(.03, .78, .62), el=(1, -.2, -.2), eb=8, tw=92)], 3.2, REP, PRONEI, prop='dumbbell', held='LR', **PIK)
-ex('Dumbbell Laying Reverse Fly', RM, REAR, 3.2, REP, PRONEI, prop='dumbbell', held='LR', **PIK)
-ex('Dumbbell Rear Delt Fly', RM, REAR, 3.2, REP, {**SW, 'lean': 74, 'drop': .055}, prop='dumbbell', held='LR', af='c', camera=(1, .25, .7)); ex('Dumbbell Seated Rear Delt Fly', RM, REAR, 3.2, REP, {**SEATB, 'lean': 66, 'bend': 6, 'fz': .30, 'fw': .055}, prop='dumbbell', held='LR', af='c', root='fix', gear=bench_seat, camera=(1, .25, .7))
+ex('Dumbbell Laying Reverse Fly', RM, REAR, 3.2, REP, PRONEI, prop='dumbbell', held='LR', apart=True, **PIK)
+ex('Dumbbell Rear Delt Fly', RM, REAR, 3.2, REP, {**SW, 'lean': 74, 'drop': .055}, prop='dumbbell', held='LR', apart=True, af='c', camera=(1, .25, .7)); ex('Dumbbell Seated Rear Delt Fly', RM, REAR, 3.2, REP, {**SEATB, 'lean': 66, 'bend': 6, 'fz': .30, 'fw': .055}, prop='dumbbell', held='LR', apart=True, af='c', root='fix', gear=bench_seat, camera=(1, .25, .7))
 def cross(y):
     def g_(g):
         z = g.at('shoulderR')[2] + .42

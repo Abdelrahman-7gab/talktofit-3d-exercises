@@ -11,7 +11,7 @@ private let library = ExerciseLibrary(folder: URL(filePath: #filePath)
   func playsEveryExerciseAndMistake(_ sex: ExerciseSex) async throws {
     let texture = try await TextureResource(contentsOf: library.skin(sex), options: .init(semantic: .color))
     let exercises = try library.exercises()
-    #expect(exercises.count == 684)
+    #expect(exercises.count == 685)
     // GitHub only tries every 20th exercise, which is a lot faster.
     let step = ProcessInfo.processInfo.environment["CI"] == nil ? 1 : 20
     for exercise in stride(from: 0, to: exercises.count, by: step).map({ exercises[$0] }) {
