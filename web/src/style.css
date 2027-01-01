@@ -322,3 +322,126 @@ main {
     flex: none;
   }
 }
+/* The muscle picker */
+dialog {
+  width: min(960px, 96vw);
+  max-height: 94dvh;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgb(23 32 43 / 45%);
+}
+dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.figures {
+  display: flex;
+  gap: 8px;
+}
+.figures figure {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  color: var(--quiet);
+}
+.figures svg {
+  width: 100%;
+  max-height: 68dvh;
+}
+.outline {
+  fill: var(--line);
+}
+.area {
+  fill: #b9c3cf;
+  stroke: var(--panel);
+  stroke-width: 1;
+  cursor: pointer;
+}
+.area[aria-pressed='true'] {
+  fill: var(--accent);
+}
+.area.lit,
+.area:focus-visible {
+  stroke: var(--accent);
+  stroke-width: 2;
+  outline: none;
+}
+.groups {
+  display: grid;
+  gap: 12px;
+}
+.groups h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.chips button.lit:not([aria-pressed='true']) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chips small {
+  color: var(--quiet);
+}
+.chips button[aria-pressed='true'] small {
+  color: inherit;
+}
+#body header {
+  position: sticky;
+  top: -18px;
+  padding: 8px 0;
+  background: var(--panel);
+}
+@media (max-width: 760px) {
+  .picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .groups .chips {
+    flex-wrap: wrap;
+  }
+}
+/* The gear checkboxes */
+#owned {
+  width: min(560px, 96vw);
+}
+#owned label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+#owned p {
+  color: var(--quiet);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.gear {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  column-gap: 16px;
+}
+#owned input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+/* On a narrow screen the buttons of the picker go below its title. */
+#body header {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#body header div {
+  display: flex;
+  gap: 8px;
+}
