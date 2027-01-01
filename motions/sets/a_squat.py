@@ -52,7 +52,7 @@ def wedge(g):
 def placed_wedge(g, x): z = g.at('ankleR')[2]; g.box([x, .022, z - .02], [.16, .044, .12], 0x1F2328, .006)
 ex('Heel Elevated Dumbbell Front Squat', 'q g.65 ad.4 co.4', [UP, dict(drop=.265, lean=15)], 4.0, LOWER, {**FS, 'fp': 12, 'fy': .008}, prop='dumbbell', held='LR', af='c', load=.3, gear=wedge)
 G = {**FEET, **GOBLET}
-ex('Dumbbell Goblet Squat', 'q g.85 ad.5 co.35', [UP, dict(drop=.258, lean=24)], 4.0, LOWER, G, prop='goblet-dumbbell', arm='ik', af='c', load=.3)
+ex('Dumbbell Goblet Squat', 'q g.85 ad.5 co.35', [UP, dict(drop=.258, lean=24)], 4.0, LOWER, {**FEET, **CHALICE}, **CUPPED, af='c', load=.3)
 ex('Kettlebell Goblet Squat', 'q g.85 ad.5 co.35', [UP, dict(drop=.258, lean=24)], 4.0, LOWER, G, prop='goblet-kettlebell', arm='ik', af='c', load=.3)
 PRY = {**G, 'fw': .125, 'fo': 25, 'kn': (.55, 0, 1), 'drop': .272, 'lean': 22}
 ex('Goblet Squat Prying Hold', 'ad g.8 q.7 hf.4', [dict(hip=(-.035, 0, 0), side=-5, pside=2), dict(hip=(.035, 0, 0), side=5, pside=-2)], 4.0, HOLD, PRY, prop='goblet-kettlebell', arm='ik', af='c', load=.3)

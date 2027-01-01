@@ -74,7 +74,7 @@ ex('Sissy Squat', 'q hf.4 co.35', SIS, 3.8, LOWER, {**CHEST, 'fw': .055, 'fo': 4
 def sissy(g):
     r = g.limb('R', .72, -.06, 0); g.tube(V(-.22, *r[1:]) - V(0, 0, .035), V(.22, *r[1:]) - V(0, 0, .035), .045, PAD); g.beam([0, 0, r[2] - .10], [0, r[1], r[2] - .06], .06); a = g.at('ankleR'); g.box([0, .02, a[2] + .05], [.5, .04, .7], DARK); g.tube([-.20, .135, a[2] + .10], [.20, .135, a[2] + .10], .04, PAD)
     for s in (-1, 1): g.beam([s * .20, .02, a[2] + .10], [s * .20, .13, a[2] + .10], .03)
-ex('Machine Goblet Sissy Squat', 'q g.5 co.35', [dict(hip=(0, .985, -.05), lean=0), dict(hip=(0, .55, -.47), lean=4)], 3.8, LOWER, {**GOBLET, 'fy': .035, 'fw': .055, 'fo': 4, 'kn': (.08, .3, 1)}, prop='goblet-dumbbell', arm='ik', af='c', root='fix', gear=sissy)
+ex('Machine Goblet Sissy Squat', 'q g.5 co.35', [dict(hip=(0, .985, -.05), lean=0), dict(hip=(0, .55, -.47), lean=4)], 3.8, LOWER, {**CHALICE, 'fy': .035, 'fw': .055, 'fo': 4, 'kn': (.08, .3, 1)}, **CUPPED, af='c', root='fix', gear=sissy)
 
 # --- leg extension and curls
 def chair(g, back=True, deep=.38):

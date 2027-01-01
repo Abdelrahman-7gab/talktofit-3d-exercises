@@ -8,7 +8,7 @@ import json, re, struct
 WORDS = {r'Dumbbell': 'dumbbell', r'Kettlebell': 'kettlebell', r'Barbell': 'barbell', r'EZ Bar': 'ez', r'Trap Bar': 'trapbar',
          r'\bBand(ed)?\b': 'band', r'Cable': 'cable', r'^Suspension': 'suspension', r'Smith': 'smith', r'Landmine': 'landmine',
          r'Stability Ball|Medicine Ball|Wall Ball': 'ball', r'Machine|Hammer Strength|^Lever\b|Selectorized': 'machine'}
-MODELS = {r'^(goblet-|cup-)?dumbbell': 'dumbbell', r'kettlebell|swing-bell': 'kettlebell', r'^(bar($|-)|cambered)': 'barbell', r'^ez$': 'ez',
+MODELS = {r'^(goblet-|tray-|diamond-)?dumbbell': 'dumbbell', r'kettlebell|swing-bell': 'kettlebell', r'^(bar($|-)|cambered)': 'barbell', r'^ez$': 'ez',
           r'trapbar': 'trapbar', r'medball': 'ball', r'plate': 'plate', r'^gym-.*bench(-\d+)?$': 'bench'}
 
 # Added to what the two rules above find. Names separated by "; ".

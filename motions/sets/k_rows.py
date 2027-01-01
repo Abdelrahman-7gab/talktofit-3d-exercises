@@ -30,7 +30,7 @@ def band_feet(g): [(g.wrap(g.underfoot(k), lambda i, k=k: g.grip(k, i), V(s, 0, 
 drow('Band Row', prop=None, held=None, gear=band_feet, rig='grip', load=0)
 ALTR = lambda lo, hi: [dict(h=lo), dict(hL=hi, hR=lo), dict(hR=hi, hL=lo)]
 def gorilla(g): pass
-ex('Kettlebell Gorilla Row', RM + ' co.4', [dict(h=down(74, .60, -.08)), dict(hL=(.03, -.08, .12), hR=down(74, .60, -.08), twist=-9), dict(hR=(.03, -.08, .12), hL=down(74, .60, -.08), twist=9)], 4.6, ALT, {**BO, 'fw': .175, 'fo': 24, 'kn': (.5, 0, 1), 'drop': .12, 'lean': 74, 'th': NT(74), 'el': (.3, -.1, -1)}, prop='kettlebell', held='LR', arm='ik', af='c', load=.3, camera=(1, .24, .9), fit={0: ('hands', .27)})
+ex('Kettlebell Gorilla Row', RM + ' co.4', [dict(h=down(74, .60, -.10)), dict(hL=(.12, -.08, .12), hR=down(74, .60, -.10), twist=-9), dict(hR=(.12, -.08, .12), hL=down(74, .60, -.10), twist=9)], 4.6, ALT, {**BO, 'fw': .205, 'fo': 24, 'kn': (.5, 0, 1), 'drop': .12, 'lean': 74, 'th': NT(74), 'el': (.3, -.1, -1)}, prop='kettlebell', held='LR', arm='ik', af='c', load=.3, camera=(1, .24, .9), fit={0: ('hands', .27)})
 # --- one arm
 WH = dict(armL='ik', armR='ik', hand='w', root='fix')
 def knee_bench(g):

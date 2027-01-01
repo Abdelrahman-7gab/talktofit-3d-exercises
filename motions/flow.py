@@ -167,6 +167,33 @@ def ground(b, spec):
             assert abs(h1) < 3e-3, f'{part} does not reach the floor by {name}: {h1 * 1000:.0f} mm'
     return {**spec, 'keys': keys}
 
+def cup_arm(f, k, sd, sh, p, A):
+    """h: how far the hand is from the midline (in metres: the handle is between the palms, whatever the width of the shoulders), then up and forward from the shoulder."""
+    out, up, fwd = p['h' + k]; at = sh + A @ V(0, up * f.S, fwd * f.S); at[0] = sd * out; d = at - sh; d[1:] *= min(1, np.sqrt(max(.01, (.97 * (f.b.arm + np.linalg.norm(f.b.grip[k]))) ** 2 - d[0] ** 2)) / max(.01, np.linalg.norm(d[1:])))
+    return sh + d, around(k, unit(A @ (V(*p['th' + k]) * V(sd, 1, 1))), f.b), unit(A @ (V(*p['el' + k]) * V(sd, 1, 1)))
+
+# How a hand sits in its own joint, for the open hands and for the fists (body.p['gripR..']).
+OPEN = np.array([[.93478, .35300, .03960], [.35522, -.92896, -.10420], [0, .11147, -.99377]]); FIST = np.array([[-.94386, .32889, -.03104], [-.33035, -.93968, .08869], [0, .09397, .99558]])
+
+def hold(finger, palm, at, on=(0, .03, .05), rest=OPEN, lap=False):
+    """Both hands on one thing that turns with them (arm='own', own_arm=hold(..)). The thing has its own axes: y is the key `th`, x is across the body, z is forwards.
+    finger, palm: where the fingers point and the palm faces, for a hand that hangs beside the body as in the body's own pose (there the fingers point about 20 degrees outwards: `rest`).
+    at: the point of the thing that the hand on the +x side (gripR) touches, on: the point of that hand, in the same pose, that touches it.
+    The key h is the place of the thing from the middle between the shoulders (lap: from the hips, in the room), its first number is not used. `.place(R, t)` turns a mesh in the axes of the thing into one that gripR holds."""
+    f = unit(V(*finger)); n = V(*palm); n = unit(n - f * (n @ f)); H = np.stack([cross(-f, n), -f, n], 1); joint = V(*at) - H @ V(*on); flip = np.diag([-1., 1, 1])
+    def arm(w, k, sd, sh, p, A):
+        b = w.b; th = V(*p['th' + k]) * V(0, 1, 1); x, y = A[:, 0], A @ (unit(th) if th @ th > 1e-8 else V(0, 1, 0)); D = np.stack([x, y, cross(x, y)], 1); m = np.eye(3) if sd > 0 else flip
+        d = (w.seat if lap else w.mid) + (V(0, *p['h' + k][1:]) if lap else A @ V(0, *p['h' + k][1:])) * w.S - sh + D @ (m @ joint); Q = D @ m @ H @ rest @ m @ b.p['gripR' + k].T; hand = Q @ b.grip[k]; d = d - hand; far = b.arm * .985; a = x * (d @ x); r = d - a      # the wrist is what the arm has to reach
+        d = a + r * min(1, np.sqrt(max(.01, far ** 2 - a @ a)) / max(.01, np.linalg.norm(r))) + hand
+        return sh + d, lambda axis: Q, unit(A @ (V(*p['el' + k]) * V(sd, 1, 1)))
+    arm.both = True; arm.place = lambda R=np.eye(3), t=(0, 0, 0): (rest.T @ H.T @ R, rest.T @ H.T @ (V(*t) - joint)); return arm
+
+TRAY = hold((0.569, 0.806, 0.167), (-0.802, 0.588, -0.108), (0.075, 0.007, -0.0), (0, 0, .050))         # both hands around the upper end of a dumbbell, at its two sides, so that the forearms pass the lower end
+DIAMOND = hold((.10, .14, -.98), (0, 1, .14), (.074, 0, .004), (0, 0, .050))      # palms up under the end of it, thumbs to each other, fingers away: overhead and behind the head
+ENDS = hold((.060, -.272, .960), (-.400, -.888, -.226), (.144, .072, .007), (0, 0, .050), lap=True)      # over the two ends of a dumbbell that lies on the hips
+BELL = hold((-.024, -.230, .973), (-.980, -.185, -.067), (.106, .023, .008), (0, 0, .050), lap=True)
+BALL = hold((.112, .408, .906), (-.982, .184, .038), (.147, .008, .001), (0, 0, .050))
+
 class Flow:
     """One exercise on one body."""
     def __init__(self, b, spec, n):
@@ -237,7 +264,7 @@ class Flow:
                 u = m(g('u', k)); s = self.shift(sd, u, C, extra); sh = waist + C @ (sh0 + s); out['shoulders'][k] = s
                 out['hands'][k] = self.fk(k, sd, sh, u, el, g('eb', k), g('tw', k), g('wr', k)); continue
             u = self.last.get((i, k)); s = (self.shift(sd, u, C, extra) if u is not None else V(0, 0, 0)) + self.girdle.get((i, k), 0); out['shoulders'][k] = s; sh = waist + C @ (sh0 + s)
-            if mode == 'own': out['hands'][k] = self.g['own_arm'](self, k, sd, sh, p, A); continue
+            if mode == 'own': self.seat = hips; self.mid = waist + C @ V(0, *sh0[1:]); out['hands'][k] = self.g['own_arm'](self, k, sd, sh, p, A); continue
             if mode == 'on':
                 at, th = self.g['hold'](k, g('sw', k), p); d = at - sh; far = (b.arm + np.linalg.norm(b.grip[k])) * .997; self.miss[i, k] = max(0, length(d) - far); out['hands'][k] = (sh + d * min(1, far / length(d)), around(k, unit(th), b), el); continue
             if mode == 'head':      # the palm lies on the side of the head, the fingers point back
@@ -273,7 +300,13 @@ class Flow:
                 d = np.linalg.norm(at - sh) / S; m_ = 1 - float(ease((d - .33) / .20)); fixed = unit(at - sh - el * b.upper)
                 if m_ > 0 and self.barf == 'front': q = (lambda q, m_, fixed: lambda a: q(unit(a * (1 - m_) + fixed * m_)))(q, m_, fixed)
             out['hands'][k] = (at, q, el)
-        if self.push is not None:      # keep hands and weights out of the body
+        if self.push is not None and getattr(self.g.get('own_arm'), 'both', False):      # one thing in both hands: they go the same way, as far as both arms reach
+            v = self.push[i].mean(0); reach = {}
+            for k in 'LR': at, q, _ = out['hands'][k]; sh = waist + C @ (b.p['shoulder' + k] - b.p['waist'] + out['shoulders'][k]); reach[k] = at - q(unit(at - sh)) @ b.grip[k] - sh
+            far = {k: max(np.linalg.norm(d), .990 * b.arm) for k, d in reach.items()}; near = {k: min(np.linalg.norm(d), .38 * b.arm) for k, d in reach.items()}
+            v = next((v * f for f in np.linspace(1, 0, 41) if all(near[k] - 1e-9 <= np.linalg.norm(d + v * f) <= far[k] + 1e-9 for k, d in reach.items())), v * 0)
+            for k in 'LR': at, q, el = out['hands'][k]; out['hands'][k] = (at + v, q, el)
+        elif self.push is not None:      # keep hands and weights out of the body
             for j, k in enumerate('LR'):
                 v = self.push[i, j] * (1 - float(np.clip(g('fl', k), 0, 1)) if self.arm[k] == 'mix' and self.g.get('palm') else 1)      # a hand that is down on the floor stays there
                 if self.arm[k] == 'flat' or not v.any(): continue
@@ -419,42 +452,59 @@ class Flow:
     def pair(self, Ws, two, held):
         """Do both hands hold the same thing? Then they move together."""
         if two and not held: return True
-        if not hasattr(self, 'joined'): self.joined = self.arm['L'] == self.arm['R'] == 'ik' and all(np.allclose(p['hL'], p['hR']) for p in self.P) and min(np.linalg.norm(w['gripL'] - w['gripR']) for w in Ws) < .17
+        if not hasattr(self, 'joined'): self.joined = getattr(self.g.get('own_arm'), 'both', False) or self.arm['L'] == self.arm['R'] in ('ik', 'own') and all(np.allclose(p['hL'], p['hR']) for p in self.P) and min(np.linalg.norm(w['gripL'] - w['gripR']) for w in Ws) < .17
         return self.joined
 
+    def sides(self, M, prop, held):
+        """What each side has near the middle: the weight in the hand, or without one the hand and forearm."""
+        J = self.b.rig.joints
+        if prop is not None and len(held) > 1: return [prop @ M[J.index('grip' + k)][:, :3].T + M[J.index('grip' + k)][:, 3] for k in 'LR']
+        return [self.arm_skin(k).pose(M) for k in 'LR']
+
     def apart(self, out, prop, held):
-        """apart=True: two weights side by side may touch and no more, whatever the width of the shoulders. A hand whose weight would go over the middle is moved out."""
-        J = self.b.rig.joints; n = self.n; w0 = max(2, n // 16); ker = np.hanning(2 * w0 + 3)[1:-1]; ker /= ker.sum()
-        for _ in range(8):
+        """Two weights, or in a mistake two arms, may touch and no more, whatever the width of the shoulders. Where one goes into the other both hands move out.
+
+        One that passes the other at a distance is left alone. `width`: where the arms of a mistake do meet, they go back to the distance
+        the exercise itself keeps (a raise). Hands that are only closer than that are left alone: that can be the mistake itself."""
+        J = self.b.rig.joints; n = self.n; w0 = max(2, n // 16); ker = np.hanning(2 * w0 + 3)[1:-1]; ker /= ker.sum(); width = self.g.get('width')
+        for again in range(8):
             Ms = out[0]; need = np.zeros((n, 2))
-            for j, (sd, k) in enumerate(SIDES):
-                G = Ms[:, J.index('grip' + k)]; need[:, j] = [.002 - (sd * (prop @ g[:, :3].T + g[:, 3])[:, 0]).min() for g in G] if k in held else 0.
-            need = np.maximum(need, 0)
+            for i, M in enumerate(Ms):
+                turn = yaw(self.P[i]['turn']); L, R = (q @ turn for q in self.sides(M, prop, held)); over = L[:, 0].max() - R[:, 0].min()
+                if over < (-.004 if again else .001): continue
+                far = np.linalg.norm(R[fast.nearest(L, R)] - L, axis=1).min(); need[i] = (over + .004) / 2 * np.clip((.14 - far) / .06, 0, 1)
             if need.max() < .001: break
+            if width and not again and not (prop is not None and len(held) > 1): need = np.maximum(need, [[width - sd * (M[J.index('grip' + k), :, 3] @ yaw(p['turn'])[:, 0]) for sd, k in SIDES] for M, p in zip(Ms, self.P)])
             top = np.max([np.roll(need, i, 0) for i in range(-w0, w0 + 1)], 0); smooth = sum(ker[i + w0] * np.roll(top, i, 0) for i in range(-w0, w0 + 1))
-            add = np.zeros((n, 2, 3)); add[:, :, 0] = smooth * [sd for sd, _ in SIDES]; self.push = add if self.push is None else self.push + add; out = self.run()
+            add = (smooth * [sd for sd, _ in SIDES])[..., None] * np.array([yaw(p['turn'])[:, 0] for p in self.P])[:, None]; self.push = add if self.push is None else self.push + add; out = self.run()
         return out
 
     def clear_run(self, prop=None, held=(), two=False, more=None):
-        out = self.clear_all(prop, held, two, more)
-        return self.apart(out, prop, held) if self.g.get('apart') and prop is not None and held else out
+        out = self.clear_all(prop, held, two, more); free = not {'flat', 'on', 'head'} & set(self.arm.values())      # those hands stay where they are
+        return self.apart(out, prop, held) if free and self.g.get('apart', prop is not None and len(held) > 1) else out
+
+    def hands_apart(self, Ms):
+        """What the mistakes of this exercise must keep to: nothing when its arms cross or its hands meet, or else that they stay out of each other, and how far from the middle."""
+        J = self.b.rig.joints; close = lambda l, r: l[:, 0].max() > r[:, 0].min() and np.linalg.norm(r[fast.nearest(l, r)] - l, axis=1).min() < .08      # one arm that passes the other at a distance does not count
+        if self.arm != dict(L='fk', R='fk') or any(close(*(self.arm_skin(k).pose(M) for k in 'LR')) for M in Ms): return {}
+        x = np.array([[sd * M[J.index('grip' + k), 0, 3] for sd, k in SIDES] for M in Ms]); return dict(apart=True, width=float(x.min()) if np.ptp(x) < .04 else None)
 
     def clear_all(self, prop=None, held=(), two=False, more=None):
         """clear_near, and where that leaves something inside the body, clear_far. more(Ms, Ws, bars) gives what else hangs on the hands."""
         Ms, Ws, bars = self.clear_near(prop, held, two); free = [k for k in 'LR' if self.arm[k] not in ('flat', 'on', 'head')]
         if not free or self.g.get('touch'): return Ms, Ws, bars
-        old = self.push; best = Ms, Ws, bars; left = self.exits(*best, prop, held, two, more)[0].max()
+        old = kept = self.push; best = Ms, Ws, bars; left = self.exits(*best, prop, held, two, more)[0].max()
         if left < .012: return best
         for start in ((None,) if old is None else (None, old)):      # from the beginning, and on top of what the first way found
             self.push = start; now = self.run() if start is None else (Ms, Ws, bars); way = None
             for r in range(6):
                 deep, D, W, way = self.exits(*now, prop, held, two, more, way); m = deep.max()
-                if m < left - .002: left, best = m, now
+                if m < left - .002: left, best, kept = m, now, self.push
                 if m < .006: break
                 w0 = max(2, round(self.n / 16)) if not self.g.get('fast') else max(1, round(self.n / 26)); top = np.max([np.roll(D, j, 0) for j in range(-w0, w0 + 1)], 0); ker = np.hanning(2 * w0 + 3)[1:-1]; ker /= ker.sum(); need = sum(ker[j + w0] * np.roll(top, j, 0) for j in range(-w0, w0 + 1))[..., None] * W
                 self.push = need if self.push is None else self.push + need; big = np.linalg.norm(self.push, axis=2, keepdims=True); self.push = self.push * np.minimum(1, .24 * self.S / np.maximum(big, 1e-9)); now = self.run()
             if left < .012: break
-        return best
+        self.push = kept; return best      # what moves the hands further (apart) starts from here
 
     def arm_skin(self, k):
         """Hand and forearm, without the elbow."""

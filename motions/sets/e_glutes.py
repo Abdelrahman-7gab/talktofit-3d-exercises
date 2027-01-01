@@ -21,7 +21,7 @@ backext('Machine 45 Degree Back Extension', BM, 45, 46, 106); backext('Back Exte
 backext('B-stance Back Extension', 'g h.9 lb.7', 45, 46, 104, dict(hfR=-28, kbR=62, apR=10), gear=lambda g: roman_one(g))
 def roman_one(g):
     roll_ = g.roller; g.roller = lambda f, off, sides='LR', **k: roll_(f, off, 'L', **k); sole = g.sole; g.sole = lambda k, i, *q: sole('L', i, *q); roman(45)(g)
-backext('Dumbbell Back Extension', BM, 45, 46, 106, {**GOBLET, 'h': (-.13, -.10, .17), 'hd': None}, prop='goblet-dumbbell', arm='ik')
+backext('Dumbbell Back Extension', BM, 45, 46, 106, {**CHALICE, 'hd': None}, **CUPPED)
 def seated_back(g):
     chair(g, False); c = g.lay(lambda i: g.at('waist', i) + g.M[i][1][:, :3] @ V(0, .33, -.10) * g.S, lambda i: g.M[i][1][:, :3] @ -Z, ('chest',), .12, .06); g.rod(lambda i: c(i) - V(.20, 0, 0), lambda i: c(i) + V(.20, 0, 0), .06, PAD); ax = g.at('hips') * V(0, 1, 1); [g.lever(ax, c, s * .27) for s in (-1, 1)]; g.tower(ax[2] - .75, .5, height=1.5); f = (g.sole('L', 0) + g.sole('R', 0)) / 2; f[1] = min(f[1], g.skin(('footL', 'footR'))[:, 1].min() + .004); g.slab(f * V(0, 1, 1), V(0, 1, 0), (.6, .34, .04), FRAME, .008)
     [g.beam([s * .27, .2, ax[2]], [s * .27, ax[1], ax[2]], .05) for s in (-1, 1)]; g.beam([-.27, .22, ax[2]], [.27, .22, ax[2]], .05)

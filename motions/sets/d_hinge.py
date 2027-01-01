@@ -1,5 +1,6 @@
 """Hinges, bridges and back extensions."""
 from lib import *
+from flow import cup_arm
 from sets.a_squat import smith, UP_, SIDES_
 from gear import FRAME, STEEL, PAD, DARK, RUBBER, WOOD, BAND, STRAP, BLUE
 (MUSCLE := 'g h.9 lb.75 q.6 ub.45 tp.4 fa.4')
@@ -27,7 +28,7 @@ dumb('Dumbbell Stiff Leg Deadlift', HM, 80, .014, low=NEAR(.29)); dumb('Deficit 
 dumb('Kettlebell Romanian Deadlift', HM, 66, .055, prop='kettlebell', base=dict(eb=5), top=dict(u=(.14, -1, .36)), low=dict(u=(.16, -1, -.13)))
 ex('Dumbbell Deadlift', MUSCLE, [dict(drop=.155, lean=60, nod=-6), TOP], 4.0, REP, {**FT, 'u': (.12, -1, .06), 'el': (.4, 0, -1), 'eb': 5, 'tw': 95}, prop='dumbbell', held='LR', load=.35)
 ex('Bodyweight Deadlift', HM, [{**TOP, **LOOSE}, dict(drop=.06, lean=66, u=(.10, -1, .1), eb=8, tw=100)], 3.8, LOWER, FT)
-ex('Dumbbell Cross Body Romanian Deadlift', HM + ' ob.4', [{**TOP, 'u': (.12, -1, .1)}, dict(drop=.055, lean=66, twist=-16, uL=(-.42, -1, .05))], 4.0, LOWER, {**FT, 'el': (.4, 0, -1), 'eb': 5, 'tw': 150}, prop='dumbbell', held='L', load=.2)
+ex('Dumbbell Cross Body Romanian Deadlift', HM + ' ob.4', [{**TOP, 'u': (.12, -1, .1)}, dict(drop=.055, lean=66, twist=-16, uL=(-.42, -1, .05), uR=(.50, -1, -.45))], 4.0, LOWER, {**FT, 'el': (.4, 0, -1), 'eb': 5, 'tw': 150}, prop='dumbbell', held='L', load=.2)
 KICK = dict(fzL=-.22, fpL=42, fwL=.055, fwR=.055, knL=(.1, -.2, 1))
 dumb('Kickstand Dumbbell Romanian Deadlift', HM, 64, .06, base=KICK, stand='R')
 # on one leg
@@ -40,7 +41,7 @@ def jeff(name, prop, dy=.30, **kw): ex(name, 'lb h.8 g.4 co.4', [dict(drop=.002 
 jeff('Barbell Spinal Jefferson Curl', 'bar-light', arm='hang', load=.2); jeff('Bodyweight Spinal Jefferson Curl', None, base=dict(u=(.10, -1, .12), el=(.4, 0, -1), eb=6, tw=120)); jeff('Dumbbell Spinal Jefferson Curl', 'dumbbell', held='LR', base=dict(u=(.10, -1, .14), el=(.4, 0, -1), eb=6, tw=150)); jeff('Kettlebell Spinal Jefferson Curl', 'goblet-kettlebell', arm='ik', base=dict(h=(-.135, -.62, .10), th=(-1, 0, 0), el=(.5, 0, -1)), load=.15)
 # good mornings
 def gm(name, m, base, lean=68, **kw): ex(name, m, [TOP, dict(drop=.045, lean=lean)], 4.0, LOWER, {**FT, **base}, camera=(1, .22, .75), **kw)
-gm('Good Mornings', 'h g.8 lb.8 ub.3', back_bar(), prop='bar', arm='bar', barf='back', load=.4); gm('Dumbbell Good Morning', 'h g.8 lb.8 ub.3', {**GOBLET}, prop='goblet-dumbbell', arm='ik', af='c', load=.15)
+gm('Good Mornings', 'h g.8 lb.8 ub.3', back_bar(), prop='bar', arm='bar', barf='back', load=.4); gm('Dumbbell Good Morning', 'h g.8 lb.8 ub.3', {**CHALICE}, **CUPPED, af='c', load=.15)
 def band_neck(g):
     for s, k in SIDES_: g.wrap(g.underfoot(k), lambda i, k=k: g.grip(k, i), V(s, 0, .25))
 gm('Band Good Morning', 'h g.8 lb.8 ub.3', SHOULDERS, af='c', rig='grip', gear=band_neck)
@@ -52,7 +53,7 @@ ex('Romanian Deadlift Hamstring Sweeps', 'h g.6 ca.4 lb.3', alt({**TOP, **LOOSE}
 # kettlebell
 KB = dict(th=(-1, 0, 0), el=(.7, 0, -1))
 ex('Kettlebell Sumo Deadlift', 'g ad.9 q.8 h.6 lb.5', [dict(drop=.19, lean=40, h=(-.135, -.63, .06)), dict(drop=.004, lean=0, h=(-.135, -.62, .10))], 3.8, REP, {**SUMO, 'fw': .16, 'fo': 30, **KB}, prop='goblet-kettlebell', arm='ik', load=.4, fit={0: ('hands', .27)})
-ex('Kettlebell Swing', 'g h.95 lb.6 co.5 fd.4 fa.4', [dict(drop=.075, lean=66, h=(-.145, -.40, -.46), nod=-16), dict(drop=.010, lean=10, h=(-.145, -.58, .22)), dict(drop=.002, lean=-3, h=(-.145, -.06, .62)), dict(drop=.010, lean=10, h=(-.145, -.58, .22))], 2.0, [0, .24, .5, .76], {'fw': .125, 'fo': 18, 'kn': (.4, 0, 1), 'th': (-1, 0, 0), 'el': (.8, -.6, -.2)}, prop='swing-bell-R', held='R', arm='ik', load=.2, flow=True, root='bal', camera=(1, .2, .6))
+ex('Kettlebell Swing', 'g h.95 lb.6 co.5 fd.4 fa.4', [dict(drop=.075, lean=66, h=(.042, -.40, -.46), nod=-16), dict(drop=.010, lean=10, h=(.042, -.58, .22)), dict(drop=.002, lean=-3, h=(.042, -.06, .62)), dict(drop=.010, lean=10, h=(.042, -.58, .22))], 2.0, [0, .24, .5, .76], {'fw': .125, 'fo': 18, 'kn': (.4, 0, 1), 'th': (-1, 0, 0), 'el': (.8, -.6, -.2)}, prop='swing-bell-R', held='R', arm='own', own_arm=cup_arm, load=.2, flow=True, root='bal', camera=(1, .2, .6))
 # trap bar
 TB = dict(fw=.070, fo=6, gw=.3175, th=(0, 0, 1), el=(.5, 0, -1), bz=.03)
 ex('Trap Bar Deadlift', 'q g.95 h.6 tp.5 lb.5 fa.4', [dict(drop=.20, lean=40, nod=-6), dict(drop=.004, lean=0)], 4.0, REP, TB, prop='trapbar', arm='hang', free=True, load=.7, fit={0: ('hands', .411)}, real=('gw',))
@@ -106,21 +107,22 @@ LAP = dict(th=(0, 1, 0), el=(1, .2, -.4), h=(.055, .165, .03))
 def lap_db(prop='goblet-dumbbell'): return dict(prop=prop, arm='ik', hand='hip')
 LAPS = ('pelvis', 'thighL', 'thighR', 'chest')
 def flat_db(g, z=.03): c = g.lay(lambda i: g.at('hips', i) + V(0, .10, z), UP_, LAPS, .16, .075, press=.012); g.rod(lambda i: c(i) - V(.075, 0, 0), lambda i: c(i) + V(.075, 0, 0), .017); [g.move(0, .15, .15, RUBBER, lambda i, s=s: c(i) + V(s * .07, 0, 0), lambda i, s=s: c(i) + V(s * .16, 0, 0)) for s in (-1, 1)]
-LAPD = dict(th=(-1, 0, 0), el=(1, -.4, -.2), h=(.21, .165, .02)); ID = dict(arm='ik', hand='hip', rig='grip')
-thrust('Dumbbell Single Leg Hip Thrust', 'g h.8 co.4', {**LAPD, 'fwR': .03}, keys=ONE_UP, gear=flat_db, **SLB, **ID)
+LAPD = dict(th=(0, 1, 0), el=(1, -.4, -.2)); ID = dict(arm='own', own_arm=ENDS, rig='palm-cup')
+def on_db(z, lo, hi): return dict(h=(0, lo, z)), dict(h=(0, hi, z))      # where the dumbbell lies on the hips, low and high: the folded hip lifts it
+thrust('Dumbbell Single Leg Hip Thrust', 'g h.8 co.4', {**LAPD, 'fwR': .03}, keys=[{**k, **h} for k, h in zip(ONE_UP, on_db(-.046, .275, .199))], gear=lambda g: flat_db(g, -.045), **SLB, **ID)
 def kb_lap(g): c = lambda i: g.mid(i) * V(0, 1, 1); g.move(2, .19, .19, 0x3A3F45, lambda i: c(i) - V(0, .06, 0), lambda i: c(i) + V(0, .13, 0)); g.rod(lambda i: c(i) + V(-.055, .02, -.13), lambda i: c(i) + V(.055, .02, -.13), .016, 0x3A3F45)
-thrust('Kettlebell Hip Thrust', GM, {**LAPD, 'h': (.10, .155, .03)}, gear=kb_lap, **ID)
+thrust('Kettlebell Hip Thrust', GM, {**LAPD, 'h': (0, .155, .03)}, gear=kb_lap, **{**ID, 'own_arm': BELL})
 def feet_box(h, z=.10):
     return lambda g: g.box([0, h * g.S / 2, z], [.70, h * g.S, .42], WOOD, .015)
 HE = dict(fy=.0, fz=.10, fp=-32)
-thrust('Dumbbell Heels Elevated Hip Thrust', 'g h.9', {**LAPD, 'h': (.205, .185, -.07), 'fy': .20, 'fz': .08, 'fp': -20}, lo=-26, hi=4, gear=lambda g: (flat_db(g, -.07), feet_box(.20)(g)), **ID)
-thrust('Dumbbell Figure Four Heels Elevated Hip Thrust', 'g h.8 ab.5', {**LAPD, 'h': (.205, .185, -.07), 'fyR': .20, 'fzR': .08, 'fpR': -20, 'fwR': .04, 'ftL': (-.165, .20, .34), 'foL': -60, 'fpL': -40, 'knL': (1, .35, .2)}, keys=[th(-26, ftL=(-.17, .33, .30)), th(4, ftL=(-.17, .13, .40))], legL='ik', gear=lambda g: (flat_db(g, -.07), feet_box(.20)(g)), **ID)
-ex('Dumbbell Feet Elevated Glute Bridge', 'g h.9 co.3', [up_(4), up_(28)], 3.4, REP, {**BRIDGE, **LAPD, 'h': (.205, .15, -.12), 'fy': .30, 'fz': -.03, 'fp': -14}, gear=lambda g: (g.mat(-1.45, -.3), flat_db(g, -.12), feet_box(.30, .02)(g)), **{**ONBACK, **ID})
+thrust('Dumbbell Heels Elevated Hip Thrust', 'g h.9', {**LAPD, 'fy': .20, 'fz': .08, 'fp': -20}, keys=[th(t, **h) for t, h in zip((-26, 4), on_db(-.072, .266, .188))], gear=lambda g: (flat_db(g, -.07), feet_box(.20)(g)), **ID)
+thrust('Dumbbell Figure Four Heels Elevated Hip Thrust', 'g h.8 ab.5', {**LAPD, 'fyR': .20, 'fzR': .08, 'fpR': -20, 'fwR': .04, 'ftL': (-.165, .20, .34), 'foL': -60, 'fpL': -40, 'knL': (1, .35, .2)}, keys=[th(t, ftL=f, **h) for t, f, h in zip((-26, 4), ((-.17, .33, .30), (-.17, .13, .40)), on_db(-.072, .266, .188))], legL='ik', gear=lambda g: (flat_db(g, -.07), feet_box(.20)(g)), **ID)
+ex('Dumbbell Feet Elevated Glute Bridge', 'g h.9 co.3', [up_(t, **h) for t, h in zip((4, 28), on_db(-.170, .225, .172))], 3.4, REP, {**BRIDGE, **LAPD, 'fy': .30, 'fz': -.03, 'fp': -14}, gear=lambda g: (g.mat(-1.45, -.3), flat_db(g, -.17), feet_box(.30, .02)(g)), **{**ONBACK, **ID})
 def thrust_machine(g):
     ax = V(0, .50, -1.25 * g.S); b = g.lay(lambda i: g.at('hips', i) + V(0, .10, .02), UP_, LAPS, .24, .055, press=.012); g.rod(lambda i: b(i) - V(.24, 0, 0), lambda i: b(i) + V(.24, 0, 0), .055, PAD)
     for s in (-1, 1): g.lever(ax, b, s * .41); g.beam([s * .41, 0, ax[2]], [s * .41, .55, ax[2]], .06); g.box([s * .41, .03, -.55], [.07, .06, 1.7]); g.move(0, .40, .40, RUBBER, lambda i, s=s: V(s * .45, *(b(i) * .7 + ax * .3)[1:]), lambda i, s=s: V(s * .51, *(b(i) * .7 + ax * .3)[1:]))
     g.slab([0, .085 * g.S * 0 + .06, g.at('ankleR')[2] + .06], UP_, (.72, .42, .05), FRAME, .008)
-thrust('Machine Hip Thrust', GM, {**LAPD, 'fy': .06, 'h': (.245, .20, .05)}, gear=thrust_machine, **ID)
+thrust('Machine Hip Thrust', GM, {**LAPD, 'th': (-1, 0, 0), 'fy': .06, 'h': (.245, .20, .05)}, gear=thrust_machine, arm='ik', hand='hip', rig='grip')
 def one_slider(g): g.mat(-1.5, -.45); k = 'R'; g.move(0, .20, .20, DARK, lambda i: g.sole(k, i, -.004, -.03) * V(1, 0, 1), lambda i: g.sole(k, i, -.004, -.03) * V(1, 0, 1) + V(0, .014, 0))
 ex('Single-Leg Slider Leg Curl', 'h g.7 ca.3 lb.3', [{**down_(8), 'fzR': .27, 'fpR': -28, 'hf': 118, 'kb': 40}, {**down_(27), 'fzR': 0, 'fpR': 0, 'hf': 112, 'kb': 84}], 4.0, None, {**BRIDGE, **PALMS, 'fy': .012, 'fwR': .03}, rig='palm-flat', gear=one_slider, **ONBACK, **SLB)
 BALL = .28

@@ -59,14 +59,14 @@ PRONEI = dict(lean=52, hip=(0, .70, -.32), fw=.115, fo=8, fz=-.62, fp=44, kn=(.1
 REAR = [dict(u=(.02, -.10, 1), el=(1, -.2, 0), eb=14, tw=6), dict(u=(1, -.04, .05), el=(0, -.2, -1), eb=18, tw=6)]
 RM = 'rd ub.7 tp.4 sd.4'
 ex('Dumbbell Incline Front Raise', 'fd sd.4 ub.3', [dict(u=(.04, -.75, .85), el=(1, 0, -.2), eb=10, tw=92), dict(u=(.03, .78, .62), el=(1, -.2, -.2), eb=8, tw=92)], 3.2, REP, PRONEI, prop='dumbbell', held='LR', **PIK)
-ex('Dumbbell Laying Reverse Fly', RM, REAR, 3.2, REP, PRONEI, prop='dumbbell', held='LR', apart=True, **PIK)
-ex('Dumbbell Rear Delt Fly', RM, REAR, 3.2, REP, {**SW, 'lean': 74, 'drop': .055}, prop='dumbbell', held='LR', apart=True, af='c', camera=(1, .25, .7)); ex('Dumbbell Seated Rear Delt Fly', RM, REAR, 3.2, REP, {**SEATB, 'lean': 66, 'bend': 6, 'fz': .30, 'fw': .055}, prop='dumbbell', held='LR', apart=True, af='c', root='fix', gear=bench_seat, camera=(1, .25, .7))
+ex('Dumbbell Laying Reverse Fly', RM, REAR, 3.2, REP, PRONEI, prop='dumbbell', held='LR', **PIK)
+ex('Dumbbell Rear Delt Fly', RM, REAR, 3.2, REP, {**SW, 'lean': 74, 'drop': .055}, prop='dumbbell', held='LR', af='c', camera=(1, .25, .7)); ex('Dumbbell Seated Rear Delt Fly', RM, REAR, 3.2, REP, {**SEATB, 'lean': 66, 'bend': 6, 'fz': .30, 'fw': .055}, prop='dumbbell', held='LR', af='c', root='fix', gear=bench_seat, camera=(1, .25, .7))
 def cross(y):
     def g_(g):
         z = g.at('shoulderR')[2] + .42
         for s, k in ((-1, 'R'), (1, 'L')): p = g.side_tower(s * 1.12, y, z); g.cable(p, lambda i, k=k: g.grip(k, i)); g.move(2, .045, .045, RUBBER, lambda i, k=k: g.grip(k, i) - Y * .0225, lambda i, k=k: g.grip(k, i) + Y * .0225)
     return g_
-ex('Cable Crossover Rear Delt Fly', RM, [dict(u=(-.42, .08, 1), el=(1, -.4, 0), eb=12, tw=20), dict(u=(1, -.02, -.05), el=(0, -.6, -1), eb=16, tw=40)], 3.4, REP, {**SW, 'lean': 4}, rig='grip', gear=cross(1.62), camera=(.5, .26, 1))
+ex('Cable Crossover Rear Delt Fly', RM, [dict(uL=(-.42, .28, 1), uR=(-.42, -.14, 1), el=(1, -.4, 0), eb=12, tw=20), dict(u=(1, -.02, -.05), el=(0, -.6, -1), eb=16, tw=40)], 3.4, REP, {**SW, 'lean': 4}, rig='grip', gear=cross(1.62), camera=(.5, .26, 1))
 Y_, T_ = dict(u=(.42, .92, -.10), el=(1, .3, -.3), eb=8, tw=88), dict(u=(1, .04, -.12), el=(.0, -.3, -1), eb=8, tw=10)
 DOWN = dict(u=(.04, .05, 1), el=(1, 0, -.1), eb=8, tw=60)
 ex('Prone Y T Raises', 'tp rd.9 ub.8', [DOWN, Y_, DOWN, T_], 5.2, [(0, 0), (.04, 0), (.22, 1), (.28, 1), (.47, 0), (.53, 0), (.72, 3), (.78, 3), (.97, 0), (1, 0)], PRONEI, **PIK)

@@ -2,7 +2,7 @@
 import re
 import numpy as np
 import shapes
-from flow import Flow, rep, mirror, REP, LOWER
+from flow import Flow, rep, mirror, REP, LOWER, TRAY, DIAMOND, BALL, ENDS, BELL
 from body import V, X, Y, Z, unit, pitch, yaw, roll, rot
 
 ALL = []
@@ -23,8 +23,8 @@ UPRIGHT = np.array([[0, 1, 0], [1, 0, 0], [0, 0, -1.]])
 HELD = {
     **{n: G(n) for n in ('bar', 'bar-heavy', 'bar-light', 'bar-empty', 'bar-small', 'dumbbell', 'dumbbell-small', 'trapbar')},
     'kettlebell': K((0, 1, 0)), 'kettlebell-rack': K((0, -.55, -1)), 'kettlebell-down': K((0, -1, 0)), 'kettlebell-up': K((0, 1, 0)),
-    'swing-bell-R': K((0, 1, 0), at=(-.035, 0, 0)), 'swing-bell-L': K((0, 1, 0), at=(.035, 0, 0)),
-    'goblet-dumbbell': G('dumbbell', UPRIGHT, (0, -.055, 0)), 'cup-dumbbell': G('dumbbell', UPRIGHT, (-.052, -.055, 0)),
+    'swing-bell-R': K((0, 1, 0), at=(-.042, 0, 0)), 'swing-bell-L': K((0, 1, 0), at=(.042, 0, 0)),
+    'goblet-dumbbell': G('dumbbell', UPRIGHT, (0, -.055, 0)), **{n: G('dumbbell', *a.place(UPRIGHT, (0, -.079, 0))) for n, a in (('tray-dumbbell', TRAY), ('diamond-dumbbell', DIAMOND))},
     'goblet-kettlebell': K((0, -1, 0), at=(0, .035, 0)), 'goblet-kettlebell-up': K((0, 1, 0), at=(0, -.075, 0)),
     'plate-turn': G('plate', None, (-.185, 0, 0)), 'pinch-plate': G('plate', None, (0, .215, 0)), 'plate-front': G('plate'), 'plate-flat': G('plate', [[1, 0, 0], [0, 0, 1], [0, -1, 0]]), 'plate-side': G('plate', [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]),
     'backpack': lambda: shapes.make(lambda m: (shapes.rounded_box(m, [0, -.27, 0], [.30, .40, .17], .06, 0x46617F), shapes.rounded_box(m, [0, -.33, .095], [.22, .20, .05], .025, 0x3A516B), shapes.tube(m, [-.05, -.07, 0], [-.05, 0, 0], .010, 0x2B2F36), shapes.tube(m, [.05, -.07, 0], [.05, 0, 0], .010, 0x2B2F36), shapes.tube(m, [-.10, 0, 0], [.10, 0, 0], .012, 0x2B2F36))),
@@ -52,6 +52,8 @@ HANG = dict(u=(.14, -1, .02), el=(.3, 0, -1), eb=9, tw=88)                      
 LOOSE = dict(u=(.24, -1, .05), el=(.3, 0, -1), eb=14, tw=72)                                 # empty hands
 FRONT = dict(u=(.06, 0, 1), el=(.9, -.5, 0), eb=8, tw=95)                                    # arms straight ahead
 SHOULDERS = dict(u=(.20, -.62, .80), el=(.2, -1, .1), eb=141, tw=92)                           # dumbbells on the shoulders
+def both(prop, arm, **kw): return dict(prop=prop, held='R', arm='own', own_arm=arm, **{'rig': 'palm-wrap', **kw})      # both hands hold one thing that turns with them
+CUPPED = both('tray-dumbbell', TRAY); CHALICE = dict(h=(0, .05, .19), th=(0, 1, .08), el=(1, -1, -.3))      # at the upper chest, the elbows under the hands
 def back_bar(y=0, z=0, gw=.20): return dict(bar=(y, z), gw=gw, th=(-1, 0, 0), el=(.25, -1, -.55))
 def front_bar(gw=.122): return dict(bar=(.0, 0), gw=gw, th=(-1, 0, 0), el=(.22, -1, .3))
 GOBLET = dict(h=(-.130, -.13, .20), th=(.1, 1, .15), el=(.55, -1, -.1))                       # both hands in front of the chest: arm='ik', af='c'

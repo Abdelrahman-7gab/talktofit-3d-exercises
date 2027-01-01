@@ -30,7 +30,7 @@ def write(path, header, arrays):
     path.write_bytes(b'TTF1' + struct.pack('<I', start) + text.ljust(start - 8) + out)
 
 def body(rig, sex):
-    if (rig, sex) not in BODIES: r = Rig(f'body-{rig}-{sex}'); BODIES[rig, sex] = Body(r), hashlib.sha256(r.raw).hexdigest(), muscles.areas(Rig(f'body-palm-flat-{sex}') if rig == 'palm-bend' else r)      # same skin, and the muscles are found by the weights
+    if (rig, sex) not in BODIES: r = Rig(f'body-{rig}-{sex}'); BODIES[rig, sex] = Body(r), hashlib.sha256(r.raw).hexdigest(), muscles.areas(Rig(f'body-palm-flat-{sex}') if rig in ('palm-bend', 'palm-wrap', 'palm-cup') else r)      # same skin, and the muscles are found by the weights
     return BODIES[rig, sex]
 
 def build(job):
@@ -40,7 +40,7 @@ def build(job):
 
 def solve(b, ex, spec, keys):
     """All poses of one form. The last one is the first again."""
-    flow = Flow(b, spec, keys); S = b.h / 1.82; pts = touch(ex['prop']) + (0 if ex['held'] else np.array(ex['bar']) * S) if ex['prop'] else None
+    flow = b.flow = Flow(b, spec, keys); S = b.h / 1.82; pts = touch(ex['prop']) + (0 if ex['held'] else np.array(ex['bar']) * S) if ex['prop'] else None
     Ms, Ws, bars = flow.clear_run(pts, ex['held'] or (), bool(ex['prop']) or flow.arm['L'] == flow.arm['R'] in ('bar', 'hang'), hung(b, ex, flow) if ex['gear'] else None)
     Ms = np.concatenate([Ms, Ms[:1]]); Ws = Ws + Ws[:1]; bars = np.concatenate([bars, bars[:1]]) + np.array(ex['bar']) * S
     up = spec['modes'].get('raised')      # metres(S): the whole body stands on something of that height
@@ -102,14 +102,14 @@ def guide(b, ex, m, good, wrong, camera, room):
 def _build(ex, sex):
     b, sha, areas = body(ex['rig'], sex); rig = b.rig; b.stands = {}
     count = round(ex['seconds'] * FPS); keys = count // 2; good = Ms, Ws, bars = solve(b, ex, ex['spec'], keys); gear = equip(b, ex, good)
-    wrong, extra_notes = {}, []; clean = inside(rig, Ms)
+    wrong, extra_notes = {}, []; clean = inside(rig, Ms); hands = b.flow.hands_apart(Ms[:-1]) if WRONG else {}
     for m in mistakes.of(ex) if WRONG else ():
         if m[4] is None: wrong[m[0]] = m, None, None; continue
         n = keys if len(ex['spec']['keys']) > 5 else max(18, round(keys * .6)); tried = []
         for amount in SHARES:       # as much of the mistake as a body can do
             if amount > SHARES[-1]:     # tried roughly first, and solved in full only when the legs pass: the solving is what takes time
                 if {'legs', 'lap'} & set(excess(clean, inside(rig, rough(b, ex, mistakes.spoil(b, ex, m, amount), 18)))): continue
-            live = solve(b, ex, mistakes.spoil(b, ex, m, amount), n); over = excess(clean, inside(rig, live[0])); tried.append((sum(over.values()), -amount, live, over))
+            spec = mistakes.spoil(b, ex, m, amount); live = solve(b, ex, {**spec, 'modes': {**hands, **spec['modes']}}, n); over = excess(clean, inside(rig, live[0])); tried.append((sum(over.values()), -amount, live, over))
             if not over: break
         else: _, _, live, over = min(tried, key=lambda t: t[:2]); extra_notes.append(f'INTO {m[0]} ' + ' '.join(f'{k} {1000 * v:.0f}' for k, v in over.items()))
         g = equip(b, ex, good, live, gear.good); wrong[m[0]] = m, live, g

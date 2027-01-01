@@ -39,7 +39,7 @@ def level(a, v):
     """A direction given for a flat bench that stays the same in the room on a bench at `a` degrees."""
     return v[0], *over(a, -v[1], v[2])
 def fly(name, m='ch fd.5 bi.25', a=0, keys=FLY, **kw): ex(name, m, [{**k, 'u': level(a, k['u']), 'el': level(a, k['el'])} for k in keys], 3.8, PRESS, lying(a), **{'prop': 'dumbbell', 'held': 'LR', 'gear': lambda g: g.bench(False), **LIE(a), **kw})
-fly('Dumbbell Chest Fly', apart=True); fly('Dumbbell Incline Chest Fly', a=30, apart=True); fly('Dumbbell Decline Chest Fly', a=-18, apart=True); fly('Incline Dumbbell Fly with Twist', a=30, apart=True, keys=[dict(u=(.03, -.05, 1), el=(1, -.15, 0), eb=16, tw=82), FLY[1]])
+fly('Dumbbell Chest Fly'); fly('Dumbbell Incline Chest Fly', a=30); fly('Dumbbell Decline Chest Fly', a=-18); fly('Incline Dumbbell Fly with Twist', a=30, keys=[dict(u=(.03, -.05, 1), el=(1, -.15, 0), eb=16, tw=82), FLY[1]])
 def cables(y=.22, bench=True, x=1.10, z=None):
     def g_(g):
         bench and g.bench(False); z_ = g.at('shoulderR')[2] if z is None else z
@@ -50,7 +50,7 @@ for n, m, a in (('Cable Bench Press', CH, 0), ('Cable Incline Bench Press', INC,
 # pullovers
 PO = [dict(h=(-.10, .02, .62)), dict(h=(-.10, .62, -.02))]
 ex('Barbell Pullover', 'la ch.8 tr.4', PO, 3.8, PRESS, {**lying(0), 'th': (-1, 0, 0), 'el': (1, .2, -.2)}, prop='bar-light', arm='ik', gear=lambda g: g.bench(False), **LIE())
-ex('Dumbbell Pullover', 'la ch.8 tr.4', [dict(h=(-.118, .02, .62)), dict(h=(-.118, .60, -.04))], 3.8, PRESS, {**lying(0), 'th': (-1, 0, 0), 'el': (1, .2, -.2)}, prop='cup-dumbbell', held='R', arm='ik', gear=lambda g: g.bench(False), **LIE())
+ex('Dumbbell Pullover', 'la ch.8 tr.4', [dict(h=(0, .02, .60), th=(0, -.10, 1)), dict(h=(0, .55, .14), th=(0, .62, .78))], 3.8, PRESS, {**lying(0), 'el': (1.3, -1, .3)}, **both('diamond-dumbbell', DIAMOND), gear=lambda g: g.bench(False), **LIE())
 ex('Front Raise and Pullover', 'la ch.7 fd.7', [dict(h=(-.03, -.60, .16)), dict(h=(-.03, .02, .62)), dict(h=(-.03, .60, -.02))], 5.2, [(0, 0), (.04, 0), (.28, 1), (.48, 2), (.54, 2), (.74, 1), (.97, 0), (1, 0)], {**lying(0), 'th': (-1, 0, 0), 'el': (1, .1, -.3)}, prop='bar-light', arm='ik', gear=lambda g: g.bench(False), **LIE())
 def pull_band(g): g.mat(-1.2, .3); p = V(0, .12, -2.0); g.beam([0, 0, -2.04], [0, 1.2, -2.04], .07); g.box([0, .02, -2.0], [.5, .04, .4]); [g.stretch(p, lambda i, k=k: g.grip(k, i), .024) for k in 'LR']
 ex('Band Pullover', 'la co.4 tr.4', [dict(u=(.0, 1, .02), el=(1, .2, -.4)), dict(u=(.06, -.85, .50), el=(1, .2, -.3))], 3.6, REP, {**lying(0), **on_floor(), 'eb': 12, 'tw': 90}, rig='grip', gear=pull_band, **LIE())
