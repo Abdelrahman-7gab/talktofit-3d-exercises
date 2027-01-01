@@ -70,7 +70,7 @@ ALL[-1]['spec']['keys'][1]['lean'] = 24
 def pendulum(g): hack(g); p = V(0, 2.0, -.95); [g.lever(p, lambda i: g.W[i]['waist'] + V(0, .2, -.25), s * .33) for s in (-1, 1)]; [g.beam([s * .33, 0, -1.0], [s * .33, 2.0, -.95], .06) for s in (-1, 1)]
 ex('Pendulum Squat / V-Squat', 'q g.75 ad.35', [dict(hip=(0, .965, -.10), lean=-18), dict(hip=(0, .50, -.10), lean=-30)], 4.0, LOWER, {'fw': .085, 'fo': 14, 'fz': .28, 'fp': -14, 'fy': .10, 'kn': (.3, .3, 1), 'u': (.30, .10, .55), 'el': (.8, -.8, .2), 'eb': 108, 'tw': 90, 'nod': 6}, root='fix', rig='grip', af='c', gear=lie(pendulum, 24), camera=(1, .22, .7))
 SIS = [dict(hip=(0, .965, -.005), lean=-2, fp=8), dict(hip=(0, .665, .125), lean=-35, fp=58, nod=10)]
-ex('Sissy Squat', 'q hf.4 co.35', SIS, 3.8, LOWER, {**CHEST, 'fw': .055, 'fo': 4, 'kn': (.08, 0, 1)}, root='fix', af='c')
+ex('Sissy Squat', 'q hf.4 co.35', SIS, 3.8, LOWER, {**CHEST, 'fw': .055, 'fo': 4, 'kn': (.08, 0, 1)}, root='fix', af='c', **CLASP)
 def sissy(g):
     r = g.limb('R', .72, -.06, 0); g.tube(V(-.22, *r[1:]) - V(0, 0, .035), V(.22, *r[1:]) - V(0, 0, .035), .045, PAD); g.beam([0, 0, r[2] - .10], [0, r[1], r[2] - .06], .06); a = g.at('ankleR'); g.box([0, .02, a[2] + .05], [.5, .04, .7], DARK); g.tube([-.20, .135, a[2] + .10], [.20, .135, a[2] + .10], .04, PAD)
     for s in (-1, 1): g.beam([s * .20, .02, a[2] + .10], [s * .20, .13, a[2] + .10], .03)
@@ -113,9 +113,9 @@ ex('Cable Single Leg Laying Leg Curl', 'h ca.35 g.3', [dict(kbR=8), dict(kbR=112
 def nordic(L): return dict(lean=L, kb=max(4, 90 - L))
 def anchor(g): r = g.limb('R', .92, -.05, 0); g.tube([-.3, r[1] + .035, r[2]], [.3, r[1] + .035, r[2]], .04, PAD); [g.beam([s * .3, 0, r[2]], [s * .3, r[1] + .035, r[2]], .05) for s in (-1, 1)]; g.slab([0, .02, 0], UP_, (.6, .5, .03), PAD, .01)
 NOR = dict(pin=(0, .085, 0), hf=2, ha=3, ap=62, floor=.02)
-ex('Nordic Hamstring Curl', 'h g.4 ca.3 lb.3', [{**nordic(2), **CHEST}, {**nordic(66), 'u': (.40, -.35, 1), 'el': (.9, -.3, 0), 'eb': 78, 'tw': 170}], 4.6, (.05, .52, .56, .92), NOR, root='pin', at='knees', leg='fk', af='c', gear=anchor, camera=(1, .2, .55))
+ex('Nordic Hamstring Curl', 'h g.4 ca.3 lb.3', [{**nordic(2), **READY}, {**nordic(66), 'u': (.25, -.45, 1), 'el': (.3, -1, -.45), 'eb': 78, 'tw': 170}], 4.6, (.05, .52, .56, .92), NOR, root='pin', at='knees', leg='fk', af='c', gear=anchor, camera=(1, .2, .55))
 def nordic_band(g): anchor(g); top = V(0, 2.2, -.55); g.beam([0, 0, -.62], [0, 2.25, -.62], .07); g.box([0, .02, -.68], [.8, .04, .3]); g.stretch(top, lambda i: g.at('waist', i) + g.M[i][1][:, :3] @ V(0, .22, -.13), .03)
-ex('Eccentric Nordic Assisted', 'h g.4 ca.3 lb.3', [{**nordic(2), **CHEST}, {**nordic(62), 'u': (.40, -.35, 1), 'el': (.9, -.3, 0), 'eb': 78, 'tw': 170}], 5.6, (.03, .66, .70, .95), NOR, root='pin', at='knees', leg='fk', af='c', gear=nordic_band, camera=(1, .2, .55))
+ex('Eccentric Nordic Assisted', 'h g.4 ca.3 lb.3', [{**nordic(2), **READY}, {**nordic(62), 'u': (.25, -.45, 1), 'el': (.3, -1, -.45), 'eb': 78, 'tw': 170}], 5.6, (.03, .66, .70, .95), NOR, root='pin', at='knees', leg='fk', af='c', gear=nordic_band, camera=(1, .2, .55))
 # --- sliding leg curls: hips up on the shoulders
 FLAT = dict(u=(.36, -1, -.18), el=(1, 0, -.2), eb=10, tw=175)
 def slide(lean, y): return dict(lean=lean)

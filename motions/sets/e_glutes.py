@@ -25,7 +25,7 @@ backext('Dumbbell Back Extension', BM, 45, 46, 106, {**CHALICE, 'hd': None}, **C
 def seated_back(g):
     chair(g, False); c = g.lay(lambda i: g.at('waist', i) + g.M[i][1][:, :3] @ V(0, .33, -.10) * g.S, lambda i: g.M[i][1][:, :3] @ -Z, ('chest',), .12, .06); g.rod(lambda i: c(i) - V(.20, 0, 0), lambda i: c(i) + V(.20, 0, 0), .06, PAD); ax = g.at('hips') * V(0, 1, 1); [g.lever(ax, c, s * .27) for s in (-1, 1)]; g.tower(ax[2] - .75, .5, height=1.5); f = (g.sole('L', 0) + g.sole('R', 0)) / 2; f[1] = min(f[1], g.skin(('footL', 'footR'))[:, 1].min() + .004); g.slab(f * V(0, 1, 1), V(0, 1, 0), (.6, .34, .04), FRAME, .008)
     [g.beam([s * .27, .2, ax[2]], [s * .27, ax[1], ax[2]], .05) for s in (-1, 1)]; g.beam([-.27, .22, ax[2]], [.27, .22, ax[2]], .05)
-ex('Machine Back Extension', 'lb g.6 h.4', [dict(lean=42, bend=12), dict(lean=-14, bend=-4)], 3.6, REP, {'hip': (0, .64, -.2), 'hf': 84, 'kb': 78, 'ha': 7, 'ap': 5, **CHEST}, root='fix', leg='fk', lf='w', af='c', gear=seated_back, camera=(1, .22, .6))
+ex('Machine Back Extension', 'lb g.6 h.4', [dict(lean=42, bend=12), dict(lean=-14, bend=-4)], 3.6, REP, {'hip': (0, .64, -.2), 'hf': 84, 'kb': 78, 'ha': 7, 'ap': 5, **CHEST}, **CLASP, root='fix', leg='fk', lf='w', af='c', gear=seated_back, camera=(1, .22, .6))
 def hyper(g):
     c = g.pad(('chest', 'pelvis'), UP_, (.40, .52, .10), centre=g.at('hips') + V(0, 0, .42)); r = g.roller(.88, -.08); ax = V(0, c[1] - .16, g.at('hips')[2] - .02); [g.lever(ax, r, s * .24) for s in (-1, 1)]
     for s in (-1, 1): g.beam([s * .24, 0, ax[2] + .04], [s * .24, ax[1] + .05, ax[2] + .02], .06); g.beam([s * .24, 0, c[2] + .30], [s * .24, ax[1] + .05, c[2] + .28], .06); g.beam([s * .24, ax[1] + .04, ax[2]], [s * .24, ax[1] + .04, c[2] + .32], .05); g.box([s * .24, .03, c[2]], [.07, .06, 1.0])
@@ -84,7 +84,7 @@ def disc(g): g.move(0, .22, .22, DARK, lambda i: g.sole('R', i, -.004, -.03) * V
 ex('Slider Adductor Slide', 'ad q.8 g.7', [{**LOOSE, 'drop': .006, 'lean': 2, 'fwR': .055}, {**FRONT, 'drop': .175, 'lean': 34, 'fwR': .37, 'hip': (.0, 0, 0)}], 3.8, LOWER, {'fwL': .055, 'fo': 8, 'fyR': .012, 'hip': (0, 0, 0), 'kn': (.12, 0, 1)}, root='bal', stand='L', lift=0, gear=disc)
 def lat(k): return {}
 wk = stride({**CHEST, 'kn': (.35, 0, 1)}, L=.17, knee=.05)
-ex('Banded Monster Walk', 'ab g.9 q.5', [{**k, 'drop': .105, 'fpL': 0, 'fpR': 0} for k in wk], 2.6, [0, .25, .5, .75], {'fw': .125, 'fo': 6, 'lean': 28}, flow=True, root='high', lift=0, gear=lambda g: loop(g, 'shin', .10, .085, .04))
+ex('Banded Monster Walk', 'ab g.9 q.5', [{**k, 'drop': .105, 'fpL': 0, 'fpR': 0} for k in wk], 2.6, [0, .25, .5, .75], {'fw': .125, 'fo': 6, 'lean': 28}, flow=True, af='c', **CLASP, root='high', lift=0, gear=lambda g: loop(g, 'shin', .10, .085, .04))
 # --- calves
 EDGE = dict(fw=.055, fo=4, kn=(.05, 0, 1), lean=1); UPD = [dict(fp=-17), dict(fp=36)]; CR = dict(ball=True, root='bal'); ST_ = dict(drop=-1.)
 def block(h, w=.46): return lambda g: g.box([0, h * g.S / 2, g.b.ball[2] + .03], [w, h * g.S, .26], WOOD if h > .12 else DARK, .01)

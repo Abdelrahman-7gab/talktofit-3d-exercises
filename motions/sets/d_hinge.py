@@ -93,7 +93,7 @@ bridge('Frog Pump', 'g ab.4 ad.4', dict(fw=.022, fo=62, kn=(1, .62, .0), pin=(0,
 SLB = dict(legL='fk', lf='w')
 bridge('Single Leg Glute Bridge', 'g h.8 co.4 ab.3', dict(fwR=.03), keys=[down_(-4.8, hf=140, kb=8), down_(27, hf=118, kb=6)], **SLB)
 def bench_across(g, w=1.1):
-    y = g.at('waist')[1] * 0 + BENCH * g.S; z = PZ * g.S - .18; g.slab([0, y, z], UP_, (w, .34, .10)); 
+    y = g.at('waist')[1] * 0 + BENCH * g.S; z = PZ * g.S - .18; g.slab([0, y - .016, z], UP_, (w, .34, .10)); 
     for s in (-1, 1): g.beam([s * w * .36, 0, z], [s * w * .36, y - .09, z], .05); g.box([s * w * .36, .02, z], [.05, .04, .44])
 BENCH, PZ = .385, -.955
 TH = {**BRIDGE, 'pin': (0, BENCH, PZ), 'fw': .075, 'fo': 10, 'kn': (.18, 1, 0)}
@@ -101,8 +101,9 @@ def th(t, **m): return dict(lean=-90 - t, bend=max(0, -t * .10), nod=max(6, 12 -
 def thrust(name, m, base={}, lo=-34, hi=0, keys=None, gear=None, sec=3.4, **kw): ex(name, m, keys or [th(lo), th(hi)], sec, REP, {**TH, **base}, gear=lambda g: (bench_across(g), gear(g) if gear else 0), **{**ONBACK, 'camera': (1, .22, .55), **kw})
 thrust('Barbell Hip Thrust', GM, HB, prop='bar-heavy', arm='bar', barf='hips', gear=on_hips); thrust('B-Stance Hip Thrust', GM, {**HB, 'fzL': .16, 'fpL': -22}, prop='bar', arm='bar', barf='hips', gear=on_hips)
 ACROSS = dict(u=(.95, -.12, -.20), el=(.2, -1, .2), eb=70, tw=90)
+OVER = dict(u=(.95, -.12, -.03))      # the arms at the top, where the chest lies flat: along the bench and not into it
 ONE_UP = [th(-32, hf=108, kb=28), th(0, hf=99, kb=28)]      # the free leg stays up, well clear of the floor
-thrust('Single-Leg Hip Thrust', 'g h.8 co.4', {**ACROSS, 'fwR': .03}, keys=ONE_UP, af='c', **SLB)
+thrust('Single-Leg Hip Thrust', 'g h.8 co.4', {**ACROSS, 'fwR': .03}, keys=[ONE_UP[0], {**ONE_UP[1], **OVER}], af='c', **SLB)
 LAP = dict(th=(0, 1, 0), el=(1, .2, -.4), h=(.055, .165, .03))
 def lap_db(prop='goblet-dumbbell'): return dict(prop=prop, arm='ik', hand='hip')
 LAPS = ('pelvis', 'thighL', 'thighR', 'chest')

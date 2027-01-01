@@ -175,15 +175,15 @@ def cup_arm(f, k, sd, sh, p, A):
 # How a hand sits in its own joint, for the open hands and for the fists (body.p['gripR..']).
 OPEN = np.array([[.93478, .35300, .03960], [.35522, -.92896, -.10420], [0, .11147, -.99377]]); FIST = np.array([[-.94386, .32889, -.03104], [-.33035, -.93968, .08869], [0, .09397, .99558]])
 
-def hold(finger, palm, at, on=(0, .03, .05), rest=OPEN, lap=False):
+def hold(finger, palm, at, on=(0, .03, .05), rest=OPEN, lap=False, woman=None):
     """Both hands on one thing that turns with them (arm='own', own_arm=hold(..)). The thing has its own axes: y is the key `th`, x is across the body, z is forwards.
     finger, palm: where the fingers point and the palm faces, for a hand that hangs beside the body as in the body's own pose (there the fingers point about 20 degrees outwards: `rest`).
-    at: the point of the thing that the hand on the +x side (gripR) touches, on: the point of that hand, in the same pose, that touches it.
+    at: the point of the thing that the hand on the +x side (gripR) touches, on: the point of that hand, in the same pose, that touches it. woman: the same as `at` for her smaller hands, where that matters.
     The key h is the place of the thing from the middle between the shoulders (lap: from the hips, in the room), its first number is not used. `.place(R, t)` turns a mesh in the axes of the thing into one that gripR holds."""
-    f = unit(V(*finger)); n = V(*palm); n = unit(n - f * (n @ f)); H = np.stack([cross(-f, n), -f, n], 1); joint = V(*at) - H @ V(*on); flip = np.diag([-1., 1, 1])
+    f = unit(V(*finger)); n = V(*palm); n = unit(n - f * (n @ f)); H = np.stack([cross(-f, n), -f, n], 1); joint = V(*at) - H @ V(*on); hers = V(*(woman or at)) - H @ V(*on); flip = np.diag([-1., 1, 1])
     def arm(w, k, sd, sh, p, A):
         b = w.b; th = V(*p['th' + k]) * V(0, 1, 1); x, y = A[:, 0], A @ (unit(th) if th @ th > 1e-8 else V(0, 1, 0)); D = np.stack([x, y, cross(x, y)], 1); m = np.eye(3) if sd > 0 else flip
-        d = (w.seat if lap else w.mid) + (V(0, *p['h' + k][1:]) if lap else A @ V(0, *p['h' + k][1:])) * w.S - sh + D @ (m @ joint); Q = D @ m @ H @ rest @ m @ b.p['gripR' + k].T; hand = Q @ b.grip[k]; d = d - hand; far = b.arm * .985; a = x * (d @ x); r = d - a      # the wrist is what the arm has to reach
+        d = (w.seat if lap else w.mid) + (V(0, *p['h' + k][1:]) if lap else A @ V(0, *p['h' + k][1:])) * w.S - sh + D @ (m @ (hers if b.sex == 'female' else joint)); Q = D @ m @ H @ rest @ m @ b.p['gripR' + k].T; hand = Q @ b.grip[k]; d = d - hand; far = b.arm * .985; a = x * (d @ x); r = d - a      # the wrist is what the arm has to reach
         d = a + r * min(1, np.sqrt(max(.01, far ** 2 - a @ a)) / max(.01, np.linalg.norm(r))) + hand
         return sh + d, lambda axis: Q, unit(A @ (V(*p['el' + k]) * V(sd, 1, 1)))
     arm.both = True; arm.place = lambda R=np.eye(3), t=(0, 0, 0): (rest.T @ H.T @ R, rest.T @ H.T @ (V(*t) - joint)); return arm
@@ -193,6 +193,7 @@ DIAMOND = hold((.10, .14, -.98), (0, 1, .14), (.074, 0, .004), (0, 0, .050))    
 ENDS = hold((.060, -.272, .960), (-.400, -.888, -.226), (.144, .072, .007), (0, 0, .050), lap=True)      # over the two ends of a dumbbell that lies on the hips
 BELL = hold((-.024, -.230, .973), (-.980, -.185, -.067), (.106, .023, .008), (0, 0, .050), lap=True)
 BALL = hold((.112, .408, .906), (-.982, .184, .038), (.147, .008, .001), (0, 0, .050))
+FISTS = hold((0, 0, 1), (-1, 0, 0), (.058, 0, 0), (0, 0, 0), FIST, woman=(.041, 0, 0))      # empty fists that rest against each other
 
 class Flow:
     """One exercise on one body."""

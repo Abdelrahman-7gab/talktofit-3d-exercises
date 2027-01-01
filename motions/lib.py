@@ -2,7 +2,7 @@
 import re
 import numpy as np
 import shapes
-from flow import Flow, rep, mirror, REP, LOWER, TRAY, DIAMOND, BALL, ENDS, BELL
+from flow import Flow, rep, mirror, REP, LOWER, TRAY, DIAMOND, BALL, FISTS, ENDS, BELL
 from body import V, X, Y, Z, unit, pitch, yaw, roll, rot
 
 ALL = []
@@ -59,7 +59,8 @@ def front_bar(gw=.122): return dict(bar=(.0, 0), gw=gw, th=(-1, 0, 0), el=(.22, 
 GOBLET = dict(h=(-.130, -.13, .20), th=(.1, 1, .15), el=(.55, -1, -.1))                       # both hands in front of the chest: arm='ik', af='c'
 HIPS = dict(u=(.804, -.516, -.297), el=(1, 0, -.5), eb=121, tw=40)                                 # hands on the hips
 HEAD = dict(hd=(.120, .142, .0), el=(1, -.25, .50))                                          # hands on the sides of the head, in the axes of the head
-CHEST = dict(u=(.35, -1, .25), el=(.8, -.5, -.5), eb=128, tw=60)                              # hands together in front of the chest
+CHEST = dict(h=(0, -.19, .31), th=(0, 1, .25), el=(1, -.5, 0)); CLASP = dict(arm='own', own_arm=FISTS, rig='grip')      # the fists together in front of the chest
+READY = dict(u=(.25, -1, .10), el=(.25, -.5, -1), eb=118, tw=150)                          # open hands in front of the shoulders, to catch the body
 ALT = [(0, 0), (.03, 0), (.24, 1), (.28, 1), (.48, 0), (.53, 0), (.74, 2), (.78, 2), (.98, 0), (1, 0)]
 def alt(a, b): return [a, b, mirror({**b})]
 HOLD = [(0, 0), (.5, 1), (1, 0)]

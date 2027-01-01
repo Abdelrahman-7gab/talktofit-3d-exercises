@@ -126,7 +126,7 @@ class Gear:
     good = None
     def cuff(self, k, bone='ankle'):
         self.move(0, .125 if bone == 'ankle' else .09, .125 if bone == 'ankle' else .09, STRAP, lambda i: self.limb(k, .84, 0, i), lambda i: self.limb(k, .97, 0, i)); return lambda i: self.limb(k, .92, 0, i)
-    def mat(self, z0, z1, wide=.62): self.box([0, .006, (z0 + z1) / 2], [wide, .012, abs(z1 - z0)], BLUE, .005)
+    def mat(self, z0, z1, wide=.62): self.box([0, -.004, (z0 + z1) / 2], [wide, .012, abs(z1 - z0)], BLUE, .005)
     # --- moving things
     def move(self, shape, w, d, color, a, b):
         self.moving.append([shape, w, d, color]); self.ends.append(np.array(self.over(lambda i: np.concatenate([a(i), b(i)]))))

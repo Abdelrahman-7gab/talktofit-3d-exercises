@@ -18,13 +18,13 @@ lunge('Dumbbell Alternating Forward Lunge', M + ' fa.3', {}, fwd(), HANG, **DB)
 lunge('Dumbbell Goblet Forward Lunge', M + ' co.3', {}, fwd(), CHALICE, **GOB)
 lunge('Plate Forward Lunge', M + ' co.3', {}, fwd(), dict(h=(-.02, -.16, .26), th=(0, 1, 0), el=(.9, -.6, 0)), prop='plate-front', arm='ik', af='c')
 lunge('Barbell Reverse Lunge', M, {}, back(), BACK, **BB)
-lunge('Bodyweight Reverse Lunge', M, {}, back(), CHEST, alternate=False)
+lunge('Bodyweight Reverse Lunge', M, {}, back(), CHEST, alternate=False, **CLASP)
 lunge('Bodyweight Alternating Reverse Lunges', M, {}, back(), LOOSE)
 lunge('Dumbbell Reverse Lunge', M + ' fa.3', {}, back(), HANG, **DB)
 lunge('Dumbbell Goblet Reverse Lunge', M + ' co.3', {}, back(), CHALICE, **GOB)
 DEF = .13
 def deficit(g): g.box([0, DEF * g.S / 2, .02], [.62, DEF * g.S, .40], WOODC, .012)
-lunge('Bodyweight Deficit Reverse Lunge', M, {'fy': DEF, 'drop': .004 - DEF / 1.82}, back(deep=.215 - .5 * DEF / 1.82, fyR=DEF, fyL=0), {**CHEST}, alternate=False, gear=deficit)
+lunge('Bodyweight Deficit Reverse Lunge', M, {'fy': DEF, 'drop': .004 - DEF / 1.82}, back(deep=.215 - .5 * DEF / 1.82, fyR=DEF, fyL=0), {**CHEST}, alternate=False, gear=deficit, **CLASP)
 def curtsy(k='L'): return {'drop': .20, 'lean': 14, 'hip': (.03, 0, -.20), 'fzL': -.46, 'fwL': -.085, 'fpL': 50, 'foL': 4, 'knL': (.25, -.3, 1), 'knR': (.05, 0, 1), 'pturn': 6}
 lunge('Dumbbell Goblet Alternating Curtsy Lunge', 'g q.85 ab.7 ad.5', {}, curtsy(), CHALICE, **GOB)
 lunge('Kettlebell Alternating Curtsy Lunge', 'g q.85 ab.7 ad.5', {}, curtsy(), GOBLET, prop='goblet-kettlebell', arm='ik', af='c')
@@ -81,5 +81,5 @@ def lateral(k='L', deep=.20, arms={}): return {'drop': deep, 'lean': 36, 'hip': 
 lunge('Bodyweight Alternating Lateral Lunge', 'ad g.9 q.9 h.35', LOOSE, {**lateral(), 'h': (0, 0, 0), **FRONT}, {}, root='bal')
 lunge('Dumbbell Lateral Lunge', 'ad g.9 q.9 h.35', CHALICE, lateral(arms=CHALICE), {}, root='bal', **{**GOB})
 COS = dict(fw=.27, fo=22, kn=(.6, 0, 1)); cos = lambda arms: {'drop': .268, 'lean': 26, 'hip': (-.375, 0, 0), 'fwL': .27, 'foL': 28, 'knL': (.75, 0, 1), 'fpR': -14, 'foR': 34, 'fyR': .012, **arms}
-ex('Cossack Squat', 'ad q.9 g.85 h.35', alt(dict(drop=.055, lean=6), cos({})), 6.4, ALT, {**COS, **CHEST}, root='bal')
+ex('Cossack Squat', 'ad q.9 g.85 h.35', alt(dict(drop=.055, lean=6), cos({})), 6.4, ALT, {**COS, **CHEST}, root='bal', **CLASP)
 ex('Dumbbell Cossack Squat', 'ad q.9 g.85 h.35', alt(dict(drop=.055, lean=6), cos({})), 6.4, ALT, {**COS, **CHALICE}, root='bal', **GOB)
