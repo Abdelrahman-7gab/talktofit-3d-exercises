@@ -209,6 +209,29 @@ main {
   background: var(--accent);
   border-color: var(--accent);
 }
+#arrows {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  cursor: pointer;
+}
+#arrows input {
+  appearance: none;
+  flex: none;
+  width: 36px;
+  height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  /* The knob is a dot that moves from one end to the other. */
+  background: var(--quiet) radial-gradient(circle, var(--panel) 8px, transparent 8.5px) -7px 0 / 100% 100% no-repeat;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+#arrows input:checked {
+  background-color: var(--good);
+  background-position: 7px 0;
+}
 #transport {
   display: flex;
   align-items: center;
@@ -307,12 +330,13 @@ main {
     min-width: 0;
   }
   #form {
-    width: 100%;
+    flex: 1 0 auto;
   }
   #form button {
     flex: 1;
   }
   #mistakes {
+    flex: 0 0 auto;
     max-width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;

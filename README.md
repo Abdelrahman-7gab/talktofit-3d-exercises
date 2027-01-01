@@ -45,12 +45,14 @@ await player.load('barbell-bench-press', 'female', [1, 0.4, 0.4])
 
 player.speed = 0.5
 player.select(1)                                      // only the first muscle
-player.compare({ id: 'flare', region: 'elbows' })        // show a mistake
+player.compare({ id: 'flare', region: 'elbows' })        // show a mistake, with arrows to the right place
 player.compare({ id: 'flare', region: 'elbows' }, false) // the same view with good form
 player.compare(null)                                   // back to the whole body
 ```
 
 The numbers in `load` are the `share` of each muscle in [`catalog.json`](data/catalog.json).
+
+The arrows are worked out from the two forms, so every exercise has them. `new ExercisePlayer(canvas, { data, arrows: false })` leaves them out, and `player.arrows = true` or `false` changes it at any time. `player.setArrowStyle({ color: '#ff8a00', edge: '#000', opacity: 0.9 })` gives them another look; `arrowStyle` in the options does the same from the start.
 
 ## Use it in an iPhone app
 

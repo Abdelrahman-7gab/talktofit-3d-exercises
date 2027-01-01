@@ -173,6 +173,10 @@ function toggle() {
   press()
 }
 
+const arrows = $('arrows').querySelector('input')!
+// The browser may keep the switch as it was before a reload.
+player.arrows = arrows.checked
+arrows.onchange = () => (player.arrows = arrows.checked)
 $('previous').onclick = () => step(-1)
 $('next').onclick = () => step(1)
 $('play').onclick = toggle

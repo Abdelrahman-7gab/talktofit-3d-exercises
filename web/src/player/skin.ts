@@ -106,6 +106,8 @@ export class Skin {
   /** Position and turn of every moving machine part, seven numbers each. */
   readonly places: Float32Array
   readonly propJoints: number[]
+  /** The seamless skin as it was modelled: standing, with the arms down. */
+  readonly rest: Float32Array
 
   private readonly depth: Float32Array
   private readonly timings = new Map<string, Float32Array>()
@@ -117,7 +119,6 @@ export class Skin {
   private readonly bones: Uint8Array
   private readonly bind: Float32Array
   private readonly arm: Uint8Array
-  private readonly rest: Float32Array
   private readonly real: Float64Array
   private readonly dual: Float64Array
 
@@ -208,7 +209,8 @@ export class Skin {
     return this.paths.has('tempo') && !this.timings.has('tempo')
   }
 
-  pose(frame: number, weights: Weights = { good: 1 }) {
+  /** Without `shaded` the normals stay as they are, which takes half the time. */
+  pose(frame: number, weights: Weights = { good: 1 }, shaded = true) {
     const { joints, now, ends, places } = this
     const n = joints.length
     now.fill(0)
@@ -269,7 +271,7 @@ export class Skin {
       }
     }
     this.bend()
-    this.shade()
+    if (shaded) this.shade()
   }
 
   /** Where a hand holds its dumbbell. */
