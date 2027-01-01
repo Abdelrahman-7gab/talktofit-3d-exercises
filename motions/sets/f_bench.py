@@ -1,5 +1,7 @@
 """Everything on a bench: presses, flies, pullovers and extensions."""
 from lib import *
+from body import around
+from flow import chest_front
 from sets.a_squat import smith, UP_, SIDES_
 from gear import FRAME, STEEL, PAD, DARK, RUBBER, WOOD, BAND, STRAP, BLUE
 CH = 'ch fd.6 tr.6'; INC = 'ch.9 fd.8 tr.6'
@@ -37,7 +39,7 @@ def level(a, v):
     """A direction given for a flat bench that stays the same in the room on a bench at `a` degrees."""
     return v[0], *over(a, -v[1], v[2])
 def fly(name, m='ch fd.5 bi.25', a=0, keys=FLY, **kw): ex(name, m, [{**k, 'u': level(a, k['u']), 'el': level(a, k['el'])} for k in keys], 3.8, PRESS, lying(a), **{'prop': 'dumbbell', 'held': 'LR', 'gear': lambda g: g.bench(False), **LIE(a), **kw})
-fly('Dumbbell Chest Fly'); fly('Dumbbell Incline Chest Fly', a=30); fly('Dumbbell Decline Chest Fly', a=-18); fly('Incline Dumbbell Fly with Twist', a=30, keys=[dict(u=(.03, -.05, 1), el=(1, -.15, 0), eb=16, tw=82), FLY[1]])
+fly('Dumbbell Chest Fly', apart=True); fly('Dumbbell Incline Chest Fly', a=30, apart=True); fly('Dumbbell Decline Chest Fly', a=-18, apart=True); fly('Incline Dumbbell Fly with Twist', a=30, apart=True, keys=[dict(u=(.03, -.05, 1), el=(1, -.15, 0), eb=16, tw=82), FLY[1]])
 def cables(y=.22, bench=True, x=1.10, z=None):
     def g_(g):
         bench and g.bench(False); z_ = g.at('shoulderR')[2] if z is None else z
@@ -55,4 +57,10 @@ ex('Band Pullover', 'la co.4 tr.4', [dict(u=(.0, 1, .02), el=(1, .2, -.4)), dict
 # elbows
 def skull(name, tw, prop, a=0, held=None, u=(.0, .20, 1), eb=104, **kw): ex(name, 'tr', [dict(eb=8), dict(eb=eb)], 3.4, PRESS, {**lying(a), 'u': u, 'el': (.10, -1, .1), 'tw': tw}, prop=prop, held=held, gear=lambda g: g.bench(False), **{**LIE(a), **kw})
 skull('Barbell Skullcrusher', 172, 'bar-light'); skull('EZ Bar Skullcrusher', 158, 'ez'); skull('Dumbbell Skullcrusher', 90, 'dumbbell', held='LR', eb=112); skull('Dumbbell Decline Skullcrusher', 90, 'dumbbell', -18, held='LR', eb=112)
-ex('Tate Press', 'tr ch.4', [dict(u=(.10, -.10, 1), el=(1, -.3, 0), eb=10, tw=100), dict(u=(.42, -.24, 1), el=(1, -.2, -.3), eb=122, tw=100)], 3.4, PRESS, lying(0), prop='dumbbell', held='LR', gear=lambda g: g.bench(False), **LIE())
+def tate_arm(f, k, sd, sh, p, A):
+    """h: how far the fist is from the midline (in metres, whatever the width of the shoulders), then up and forward from the shoulder.
+    The dumbbells are 24 cm long and stay side by side: their heads may touch and no more, so neither hand can go past the middle."""
+    out, up, fwd = p['h' + k]; th = p['th' + k]; low = chest_front(f.b, up * f.S) + .122      # the chest stops the dumbbells, which is sooner on a chest that is deep for its height
+    at = sh + A @ V(0, up * f.S, max(fwd * f.S, low)); at[0] = sd * out
+    return at, around(k, unit(A @ V(sd * th[0], th[1], th[2])), f.b), unit(A @ (V(*p['el' + k]) * V(sd, 1, 1)))
+ex('Tate Press', 'tr ch.4', [dict(h=(.126, -.02, .60), th=(-1, 0, 0), el=(1, -.3, 0)), dict(h=(.152, -.09, .325), th=(-.82, 0, -.57), el=(1, -.25, -.15))], 3.4, PRESS, lying(0), prop='dumbbell', held='LR', arm='own', own_arm=tate_arm, asis=True, touch=True, gear=lambda g: g.bench(False), **LIE())
